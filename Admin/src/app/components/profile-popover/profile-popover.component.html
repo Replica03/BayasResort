@@ -1,0 +1,44 @@
+<ion-list lines="none" class="profile-popover-list">  <ion-item class="user-info">
+    <div slot="start" class="profile-photo-container" [class.loading]="isLoading">
+      <div class="profile-photo" [class.loaded]="photoLoaded">
+        <ion-icon *ngIf="!currentUser?.photoURL" name="person" class="profile-icon"></ion-icon>
+        <img *ngIf="currentUser?.photoURL" 
+             [src]="currentUser?.photoURL" 
+             alt="Profile Photo" 
+             (load)="handleImageLoad()"
+             (error)="handleImageError($event)">
+        <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+      </div>
+    </div>
+    <ion-label><h2>{{ currentUser?.displayName || 'Admin User' }}</h2>
+      <ion-badge color="primary">Administrator</ion-badge>
+    </ion-label>
+  </ion-item>
+
+  <!-- Divider -->
+  <div class="popover-divider"></div>
+
+  <!-- Menu Items -->
+  <ion-item button (click)="viewProfile()" detail="true" class="menu-item">
+    <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+    <ion-label>
+      Profile
+      <p class="item-note">View and edit your profile</p>
+    </ion-label>
+  </ion-item>
+
+  <ion-item button (click)="changePassword()" detail="true" class="menu-item">
+    <ion-icon name="key-outline" slot="start" color="primary"></ion-icon>
+    <ion-label>
+      Change Password
+      <p class="item-note">Update your password</p>
+    </ion-label>
+  </ion-item>
+
+  <div class="popover-divider"></div>
+
+  <ion-item button (click)="logout()" detail="false" class="menu-item logout-item">
+    <ion-icon name="log-out-outline" slot="start" color="danger"></ion-icon>
+    <ion-label color="danger">Logout</ion-label>
+  </ion-item>
+</ion-list>

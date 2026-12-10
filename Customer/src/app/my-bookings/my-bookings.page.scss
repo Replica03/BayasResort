@@ -1,0 +1,204 @@
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.title-toolbar {
+  --background: transparent;
+  padding-top: 8px;
+  ion-title {
+    font-size: 1.4rem; 
+    font-weight: bold;
+    color: var(--ion-color-primary);
+    padding: 0 16px; 
+  }
+}
+
+.booking-card {
+  margin-bottom: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background: var(--ion-color-light);
+
+  ion-card-header {
+    padding: 12px 16px;
+    background-color: var(--ion-color-light-tint); 
+    border-bottom: 1px solid var(--ion-color-step-150, rgba(0,0,0,0.05));
+    
+    .card-title-item {
+        --inner-padding-end: 0; 
+        --padding-start: 0;
+        background: transparent;
+    }
+
+    ion-card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ion-color-dark);
+    }
+    ion-chip {
+      font-size: 0.75rem;
+      height: 24px;
+      ion-label {
+        font-weight: 500;
+      }
+    }
+  }
+
+  ion-card-content {
+    padding: 16px;
+    background: #fff;
+    border-radius: 0 0 12px 12px;
+
+
+    ion-item {
+      --background: transparent;
+      --padding-start: 0;
+      --inner-padding-end: 0;
+      margin-bottom: 8px;
+
+      ion-icon {
+        font-size: 1.3em;
+        margin-right: 10px;
+      }
+
+      ion-label {
+        h2 {
+          font-size: 0.8rem;
+          font-weight: 500;
+          color: var(--ion-color-medium-shade);
+          margin: 0 0 2px 0;
+          text-transform: uppercase;
+        }
+        p {
+          font-size: 1rem;
+          font-weight: 400;
+          color: var(--ion-color-dark-shade);
+          margin: 0;
+
+          &.special-requests {
+            white-space: pre-wrap; 
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--ion-color-medium-shade);
+          }
+        }
+      }
+    }
+  }
+
+  .actions {
+    border-top: 1px solid var(--ion-color-step-150, rgba(0,0,0,0.05));
+    padding-top: 10px;
+    margin-top: 10px;
+    ion-button {
+      font-weight: 500;
+      ion-icon {
+        margin-right: 4px;
+      }
+    }
+  }
+}
+
+.status-divider {
+  margin-top: 20px; 
+  margin-bottom: 10px; 
+}
+
+ion-list > ng-container:first-child > ion-card {
+  margin-top: 0;
+}
+
+ion-item-divider ion-label {
+  padding-left: 8px;
+  font-weight: bold;
+}
+
+.card-header-info {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  align-items: center; 
+}
+
+.confirmation-id-label {
+  margin-right: auto; 
+}
+
+.item-label-title {
+  font-size: 0.8em;
+  color: var(--ion-color-medium-shade);
+  margin-bottom: 2px;
+  text-transform: uppercase;
+}
+
+.item-label-value {
+  font-size: 1em;
+  color: var(--ion-color-dark);
+  &.bold {
+    font-weight: bold;
+  }
+}
+
+.data-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  padding-bottom: 8px; 
+  ion-icon {
+    margin-right: 8px; 
+    font-size: 1.2em;
+    color: var(--ion-color-medium);
+  }
+}
+
+.action-buttons {
+  margin-top: 12px;
+  padding-right: 8px; 
+  ion-button {
+    margin-left: 8px;
+  }
+}
+
+ion-card-header.ion-no-padding {
+  padding: 0;
+}
+
+.empty-state, .error-message {
+  margin-top: 40px;
+  ion-icon {
+    font-size: 4rem; 
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  p {
+    color: var(--ion-color-medium-shade);
+    margin-bottom: 24px;
+  }
+}
+
+ion-chip {
+  &[color="success"] {
+    --background: rgba(45, 211, 111, 0.1);
+    --color: var(--ion-color-success);
+  }
+  
+  &[color="warning"] {
+    --background: rgba(255, 206, 0, 0.1);
+    --color: var(--ion-color-warning);
+  }
+  
+  &[color="danger"] {
+    --background: rgba(235, 68, 90, 0.1);
+    --color: var(--ion-color-danger);
+  }
+  
+  &[color="medium"] {
+    --background: rgba(146, 148, 156, 0.1);
+    --color: var(--ion-color-medium);
+  }
+}

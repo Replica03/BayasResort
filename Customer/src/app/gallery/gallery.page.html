@@ -1,0 +1,84 @@
+<app-header></app-header>
+
+<ion-content [fullscreen]="true">
+  <div class="gallery-container">
+    <!-- Category Filter -->
+    <ion-segment [(ngModel)]="selectedCategory" (ionChange)="filterItems()" mode="ios">
+      <ion-segment-button value="all">
+        <ion-label>All</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="rooms">
+        <ion-label>Rooms</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="pools">
+        <ion-label>Pools</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="cottages">
+        <ion-label>Cottages</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="cafe">
+        <ion-label>Cafe</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid">
+      <div class="gallery-item" *ngFor="let item of filteredItems">
+        <div class="gallery-item-img-box" (click)="openOverlay(item, 0)">
+          <img 
+            [src]="item.imagePath" 
+            [alt]="item.title"
+            loading="lazy"
+            (error)="handleImageError($event)" />
+        </div>
+        <h3 class="gallery-title">{{ item.title }}</h3>
+        <p class="gallery-description">{{ item.description }}</p>
+      </div>
+    </div>
+
+    <!-- No Items Message -->
+    <div *ngIf="filteredItems.length === 0" class="no-items">
+      <ion-text color="medium">
+        <h2>No items found</h2>
+        <p>Try selecting a different category</p>
+      </ion-text>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Image Overlay -->
+<div class="image-overlay" *ngIf="overlayVisible" (click)="closeOverlay()">
+  <div class="overlay-content">
+    <button 
+      class="nav-btn left" 
+      *ngIf="hasMultipleOverlayImages()"
+      (click)="prevImage(); $event.stopPropagation()">
+      ←
+    </button>
+
+    <div class="overlay-img-box">
+      <img 
+        class="overlay-img"
+        [src]="getCurrentOverlayImage()"
+        [alt]="overlayItem?.title"
+        loading="lazy"
+        (error)="handleImageError($event)" />
+    </div>
+
+    <button 
+      class="nav-btn right" 
+      *ngIf="hasMultipleOverlayImages()"
+      (click)="nextImage(); $event.stopPropagation()">
+      →
+    </button>
+
+    <div class="overlay-caption">
+      <h2 class="overlay-title">{{ overlayItem?.title }}</h2>
+      <p class="overlay-description">{{ overlayItem?.description }}</p>
+      
+      <div class="overlay-index" *ngIf="hasMultipleOverlayImages()">
+        {{ overlayImageIndex + 1 }} / {{ overlayItem?.images?.length }}
+      </div>
+    </div>
+  </div>
+</div>

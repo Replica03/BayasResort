@@ -1,0 +1,242 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@use "@ionic/angular/css/core.css" as *;
+@use "@ionic/angular/css/normalize.css" as *;
+@use "@ionic/angular/css/structure.css" as *;
+@use "@ionic/angular/css/typography.css" as *;
+@use "@ionic/angular/css/display.css" as *;
+@use "@ionic/angular/css/padding.css" as *;
+@use "@ionic/angular/css/float-elements.css" as *;
+@use "@ionic/angular/css/text-alignment.css" as *;
+@use "@ionic/angular/css/text-transformation.css" as *;
+@use "@ionic/angular/css/flex-utils.css" as *;
+@use "swiper/css" as *;
+@use "swiper/css/navigation" as *;
+@use "swiper/css/pagination" as *;
+@use "./theme/variables" as *;
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* Custom Global Styles */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Montserrat', 'Helvetica Neue', sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+}
+
+:root {
+  /* Primary resort brand color */
+  --ion-color-primary: #1a73e8;
+  --ion-color-primary-rgb: 26, 115, 232;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #1765cc;
+  --ion-color-primary-tint: #3181ea;
+
+  /* Secondary resort brand color */
+  --ion-color-secondary: #34A853;
+  --ion-color-secondary-rgb: 52, 168, 83;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #2e9549;
+  --ion-color-secondary-tint: #48b164;
+
+  /* Tertiary resort brand color */
+  --ion-color-tertiary: #4285F4;
+  --ion-color-tertiary-rgb: 66, 133, 244;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #3a75d7;
+  --ion-color-tertiary-tint: #5591f5;
+
+  /* Success color */
+  --ion-color-success: #34A853;
+  --ion-color-success-rgb: 52, 168, 83;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #2e9549;
+  --ion-color-success-tint: #48b164;
+
+  /* Warning color */
+  --ion-color-warning: #FBBC05;
+  --ion-color-warning-rgb: 251, 188, 5;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #dda504;
+  --ion-color-warning-tint: #fbc31e;
+
+  /* Danger color */
+  --ion-color-danger: #EA4335;
+  --ion-color-danger-rgb: 234, 67, 53;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #ce3b2f;
+  --ion-color-danger-tint: #ec5549;
+
+  /* Light color */
+  --ion-color-light: #f8f9fa;
+  --ion-color-light-rgb: 248, 249, 250;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #d9dcdf;
+  --ion-color-light-tint: #f9fafb;
+
+  /* Medium color */
+  --ion-color-medium: #92949c;
+  --ion-color-medium-rgb: 146, 148, 156;
+  --ion-color-medium-contrast: #000000;
+  --ion-color-medium-contrast-rgb: 0, 0, 0;
+  --ion-color-medium-shade: #808289;
+  --ion-color-medium-tint: #9d9fa6;
+
+  /* Dark color */
+  --ion-color-dark: #222428;
+  --ion-color-dark-rgb: 34, 36, 40;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #1e2023;
+  --ion-color-dark-tint: #383a3e;
+
+  /* Custom font configurations */
+  --ion-font-family: 'Montserrat', 'Helvetica Neue', sans-serif;
+  --ion-heading-font-family: 'Playfair Display', serif;
+}
+
+/* Custom heading styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--ion-heading-font-family);
+}
+
+/* Custom animation for page transitions */
+.ion-page.can-go-back > ion-header, .ion-page.can-go-back > ion-content, .ion-page.can-go-back > ion-footer {
+  animation: fadeIn 0.3s cubic-bezier(0.36, 0.66, 0.04, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Custom button styles */
+ion-button {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+
+ion-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+
+ion-item {
+  --border-color: rgba(0, 0, 0, 0.07);
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+}
+
+ion-header {
+  --ion-background-color: transparent;
+}
+
+.forgot-password-modal {
+  --height: 400px;
+  --width: 90%;
+  --max-width: 400px;
+  --border-radius: 16px;
+  
+  @media (min-width: 768px) {
+    --width: 400px;
+  }
+  
+  .modal-wrapper {
+    border-radius: var(--border-radius);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .forgot-password-modal {
+    --background: var(--ion-background-color);
+  }
+}
+
+.notifications-menu-popover.ion-popover,
+.profile-menu-popover.ion-popover {
+  --width: 400px;
+  --max-width: 95vw;
+  --max-height: 80vh;
+  --height: auto;
+  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --backdrop-opacity: 0.2;
+  --background: var(--ion-background-color);
+  --offset-y: 0;
+
+  &::part(content) {
+    border-radius: 12px;
+    margin: 8px;
+  }
+
+  &.md {
+    --backdrop-opacity: 0.32;
+  }
+}
+
+@media (max-width: 576px) {
+  .notifications-popover,
+  .profile-menu-popover {
+    --width: 100vw;
+    --offset-y: 0;
+    
+    .popover-content {
+      top: 0 !important;
+      left: 0 !important;
+      border-radius: 0 0 12px 12px;
+    }
+  }
+}
+
+.loading-overlay {
+  .loading-wrapper {
+    background: rgba(var(--ion-color-primary-rgb), 0.95);
+    border-radius: 12px;
+    padding: 20px;
+    color: var(--ion-color-primary-contrast);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    
+    .loading-content {
+      font-size: 16px;
+      margin-top: 10px;
+    }
+  }
+  
+  ion-spinner {
+    width: 40px;
+    height: 40px;
+  }
+}

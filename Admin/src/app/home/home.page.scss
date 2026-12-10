@@ -1,0 +1,1223 @@
+.dashboard-content {
+  --background: linear-gradient(135deg, #e3f0ff 0%, #f8fbff 100%);
+  padding-bottom: 80px; 
+}
+
+.main-toolbar {
+  box-shadow: 0 2px 12px 0 rgba(25, 118, 210, 0.08);
+  display: flex; 
+  align-items: center; 
+}
+.logo-img {
+  height: 36px;
+  border-radius: 8px;
+  margin-right: 12px;
+  vertical-align: middle;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.12);
+}
+.profile-btn, .logout-btn {
+  font-size: 1.5rem;
+  margin-left: 2px;
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem; 
+  margin: 2rem 0 0.5rem 0; 
+  padding: 0 0.1rem; 
+  justify-content: center;
+}
+.stat-card {
+  flex: 0 1 370px; 
+  min-width: 320px; 
+  max-width: 100%; 
+  background: var(--ion-card-background, #ffffff); 
+  border-radius: 12px; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+  color: #333; 
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
+  margin: 0.3rem 0.3rem; 
+}
+.stat-card:hover {
+  transform: translateY(-5px); 
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12); 
+}
+.stat-card ion-card-title {
+  font-size: 1.1rem; 
+  font-weight: 600; 
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #555; 
+  padding-bottom: 4px; 
+
+  ion-icon { 
+    color: var(--ion-color-primary, #1976d2); 
+    font-size: 1.5em; 
+  }
+}
+.stat-main {
+  font-size: 2em; 
+  font-weight: 700; 
+  margin: 0.5rem 0 0.2rem 0; 
+  color: var(--ion-color-dark, #222); 
+}
+.stat-sub {
+  font-size: 0.9em; 
+  color: #777; 
+}
+
+.shortcut-row {
+  display: flex;
+  gap: 1rem;
+  margin: 0 0 2rem 0;
+  justify-content: center;
+}
+.shortcut-btn {
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+  margin: 0 0.5rem;
+  padding: 1.1rem 0;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+.shortcut-btn:hover {
+  background: #e3f2fd;
+  box-shadow: 0 4px 16px rgba(25, 118, 210, 0.13);
+}
+
+.shortcut-row-modern {
+  display: flex;
+  flex-wrap: wrap; 
+  gap: 1.5rem;
+  margin: 0 0 1.5rem 0; 
+  padding: 0 1rem; 
+  justify-content: center;
+  align-items: stretch;
+}
+.shortcut-card {
+  background: var(--ion-card-background, #ffffff); 
+  border-radius: 10px; 
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07); 
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex: 0 1 220px; 
+  max-width: 100%; 
+  min-height: 64px;
+  padding: 0.7rem 1.3rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease; 
+  border: none; 
+  gap: 1.1rem;
+  margin-bottom: 1rem; 
+}
+.shortcut-card:hover {
+  transform: translateY(-3px); 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+}
+.shortcut-icon {
+  font-size: 1.8em; 
+  color: var(--ion-color-primary, #1976d2); 
+}
+.shortcut-label {
+  font-size: 1.1em; 
+  font-weight: 500; 
+  color: var(--ion-color-dark, #333); 
+  letter-spacing: normal; 
+}
+
+.center-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+.reservation-list-card {
+  margin: 0 1rem 2rem 1rem; 
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(25, 118, 210, 0.07);
+  background: #fff;
+}
+.reservation-table {
+  width: 100%;
+}
+.reservation-header {
+  font-weight: bold;
+  background: #e3f2fd;
+  font-size: 1.25rem;
+  color: #1976d2;
+}
+.reservation-header ion-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+  
+  &.text-left {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  &.text-right {
+    justify-content: flex-end;
+    text-align: right;
+  }
+}
+.reservation-row {
+  font-size: 1.18rem;
+  border-bottom: 1px solid #e3eafc;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  min-height: 48px; 
+
+
+  &.text-left {
+    justify-content: flex-start;
+  }
+  &.text-right {
+    justify-content: flex-end;
+  }
+
+  ion-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+
+
+    &.text-left {
+      justify-content: flex-start;
+    }
+    &.text-right {
+      justify-content: flex-end;
+    }
+  }
+}
+.reservation-row:hover {
+  background: #f0f7ff;
+}
+.view-btn {
+  color: #1976d2;
+  font-size: 1.3rem;
+}
+
+
+@media (max-width: 900px) {
+  .reservation-header ion-col,
+  .reservation-row ion-col {
+    font-size: 1rem;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+}
+@media (max-width: 600px) {
+  .reservation-header ion-col,
+  .reservation-row ion-col {
+    font-size: 0.95rem;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .reservation-header ion-col,
+  .reservation-row ion-col {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+}
+
+.notifications-card {
+  margin: 0 1rem 2rem 1rem; 
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(25, 118, 210, 0.07);
+}
+.notif-item {
+  border-bottom: 1px solid #e3eafc;
+  font-size: 1.05rem;
+}
+.notif-title {
+  font-weight: 500;
+  font-size: 1.15rem;
+}
+.notif-time {
+  font-size: 1.05rem;
+  color: #789;
+}
+
+.notifications-modal {
+  --height: 80%;
+  --width: 90%;
+  --max-width: 600px;
+  --border-radius: 16px;
+  
+  ion-header ion-toolbar {
+    --background: var(--ion-color-primary);
+    --color: var(--ion-color-primary-contrast);
+  }
+}
+
+.notifications-content {
+  .notification-item {
+    &.unread {
+      --background: var(--ion-color-light-tint);
+      font-weight: 500;
+    }
+
+    ion-avatar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ion-color-light);
+      
+      .notification-icon {
+        font-size: 20px;
+      }
+    }
+
+    h2 {
+      font-size: 16px;
+      margin-bottom: 4px;
+      color: var(--ion-color-dark);
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--ion-color-medium);
+    }
+
+    ion-note {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+    }
+  }
+}
+
+ion-content {
+  --background: #f4f5f8; 
+}
+
+ion-toolbar {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+  font-family: 'Poppins', sans-serif;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  min-height: 70px;
+  display: flex; 
+  align-items: center; 
+}
+
+ion-title {
+  font-weight: 600;
+  font-size: 1.5em; 
+}
+
+.stats-row {
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: var(--ion-card-background, #ffffff); 
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  ion-card-header {
+    padding-bottom: 8px;
+    ion-icon {
+      font-size: 2.5em; 
+      margin-bottom: 8px;
+    }
+    ion-card-subtitle {
+      font-size: 0.9em;
+      color: #555; 
+      font-weight: 500;
+    }
+  }
+
+  ion-card-content {
+    padding-top: 0;
+    .stat-value {
+      font-size: 2em; 
+      font-weight: 700;
+      color: var(--ion-color-dark); 
+    }
+  }
+}
+
+.section-title {
+  font-size: 1.4em;
+  font-weight: 600;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  color: #333; 
+  font-family: 'Poppins', sans-serif;
+}
+
+.shortcut-card {
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+   background: var(--ion-card-background, #ffffff);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  ion-item {
+    --padding-start: 16px;
+    --inner-padding-end: 16px;
+    --background: transparent; 
+    ion-icon {
+      font-size: 1.8em;
+      margin-right: 12px;
+    }
+    ion-label {
+      font-weight: 500;
+      font-size: 1.1em;
+    }
+  }
+}
+
+
+.recent-reservations-list, .notifications-list {
+  background: var(--ion-card-background, #ffffff);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 8px 0; 
+
+  ion-item {
+    --padding-start: 16px;
+    --inner-padding-end: 16px;
+    --min-height: 60px; 
+    display: flex; 
+    align-items: center; 
+
+    h3 {
+      font-weight: 600;
+      font-size: 1.05em;
+      margin-bottom: 2px;
+      flex-grow: 1; 
+    }
+    p {
+      font-size: 0.9em;
+      color: #666;
+      margin: 0; 
+      flex-shrink: 0; 
+    }
+    ion-icon[slot="end"] {
+      color: #c0c0c0; 
+      margin-left: 8px; 
+    }
+    .view-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(90deg, #1976d2 0%, #63a4ff 100%);
+      color: #fff !important;
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px 0 rgba(25, 118, 210, 0.13);
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 0.5rem 1.2rem;
+      transition: background 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      outline: none;
+      margin-left: auto;
+      margin-right: 0.5rem;
+    }
+    .view-btn:hover {
+      background: linear-gradient(90deg, #1565c0 0%, #42a5f5 100%);
+      box-shadow: 0 6px 24px 0 rgba(25, 118, 210, 0.18);
+    }
+    .view-btn ion-icon {
+      font-size: 1.4em;
+      margin-right: 0.4rem;
+      color: #fff !important;
+    }
+    .view-btn span {
+      font-weight: 500;
+      font-size: 1.05em;
+      color: #fff !important;
+      letter-spacing: 0.2px;
+    }
+  }
+}
+
+.notifications-list {
+  ion-item {
+    ion-icon[slot="start"] {
+      margin-right: 12px;
+      font-size: 1.6em; 
+    }
+  }
+}
+
+.empty-state {
+  margin-top: 20px;
+  color: #777;
+  .empty-icon {
+    font-size: 3em;
+    margin-bottom: 8px;
+  }
+}
+
+
+.calendar-container {
+  max-width: 480px;
+  min-width: 340px;
+  margin: 2.5rem auto 2rem auto;
+  padding: 2.5rem 2.5rem 2rem 2.5rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.2rem;
+
+  button {
+    background: #f0f0f0;
+    border: none;
+    border-radius: 50%;
+    width: 3.2rem;
+    height: 3.2rem;
+    font-size: 1.7rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    &:hover {
+      background: #e0e0e0;
+    }
+  }
+
+  span {
+    font-size: 2rem;
+    font-weight: 700;
+    min-width: 160px;
+    text-align: center;
+  }
+}
+
+.calendar-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; 
+}
+
+.calendar-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px; 
+}
+
+.calendar-cell {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  border-radius: 10px;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+  font-size: 1.5rem;
+  background: #fafafa;
+  border: 1px solid #eee;
+  padding: 0.25rem 0; 
+
+  &.today {
+    border: 3px solid #007bff;
+    font-weight: bold;
+    background: #e6f0ff;
+  }
+  &.other-month {
+    color: #bbb;
+    background: #f9f9f9;
+  }
+  &.booked {
+    background: #ffe5e5;
+    color: #b71c1c;
+  }
+  &.available {
+    background: #e8f5e9;
+    color: #388e3c;
+  }
+
+  .date-number {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    background: #b71c1c;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.calendar-weekdays .calendar-cell {
+  background: none;
+  color: #888;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: default;
+  border: none;
+  padding: 0.5rem 0 0.2rem 0;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.modal {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  padding: 1.5rem;
+  z-index: 11;
+  min-width: 260px;
+  max-width: 90vw;
+
+  h3 {
+    margin-top: 0;
+  }
+
+  button {
+    margin-top: 1rem;
+    width: 100%;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.6rem;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+}
+
+
+@media (max-width: 440px) {
+  .calendar-container {
+    min-width: unset;
+    padding: 1rem;
+  }
+  .calendar-header {
+    margin-bottom: 1.2rem;
+    span {
+      font-size: 1.2rem;
+      min-width: 100px;
+    }
+    button {
+      width: 2.2rem;
+      height: 2.2rem;
+      font-size: 1.1rem;
+    }
+  }
+  .calendar-grid,
+  .calendar-row {
+    gap: 4px;
+  }
+  .calendar-cell {
+    font-size: 1rem;
+    .date-number {
+      font-size: 1rem;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      bottom: 5px;
+    }
+  }
+}
+
+
+.enhanced-header {
+  background: linear-gradient(90deg, #1976d2 0%, #63a4ff 100%) !important;
+  box-shadow: 0 4px 18px 0 rgba(25, 118, 210, 0.13);
+  border-bottom-left-radius: 0.8rem;
+  border-bottom-right-radius: 0.8rem;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  padding: 0 1.2rem;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+.header-title-group {
+  display: flex;
+  flex-direction: column;
+  margin-left: 14px;
+}
+.main-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+.subtitle {
+  font-size: 0.95rem;
+  color: #e3f0ff;
+  font-weight: 400;
+  margin-top: 2px;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .notifications-btn {
+    position: relative;
+    width: 2.8rem;
+    height: 2.8rem;
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    margin-left: 0.2rem;
+    transition: background 0.2s;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    ion-icon {
+      font-size: 1.7rem;
+    }
+
+    .notifications-badge {
+      position: absolute;
+      z-index: 2;
+      top: -0.25rem;
+      right: -0.25rem;
+      padding: 0.15rem;
+      font-size: 0.7rem;
+      border-radius: 50%;
+      min-width: 1.4rem;
+      min-height: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #dc3545;
+    }
+  }
+}
+.profile-btn, .logout-btn {
+  width: 2.8rem;
+  height: 2.8rem;
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+  margin-left: 0.2rem;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 1.7rem;
+  }
+}
+.profile-btn:hover, .logout-btn:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+.admin-add-reservation-content {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 0 32px 0;
+}
+
+.reservation-details-modal {
+  --height: 90%;
+  --width: min(600px, 95%);
+  --border-radius: 16px;
+  --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  
+  ion-content {
+    --padding-start: 1rem;
+    --padding-end: 1rem;
+    --padding-top: 1rem;
+    --padding-bottom: 2rem;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  ion-card {
+    margin: 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  ion-card-header {
+    background-color: #f8fafd;
+    border-bottom: 1px solid #edf1f7;
+    padding: 16px 20px;
+  }
+  
+  ion-card-title {
+    color: #333;
+    font-size: 1.2rem !important;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  
+  ion-card-subtitle {
+    color: #6c757d;
+    font-size: 0.95rem !important;
+  }
+  
+  ion-item {
+    --padding-start: 20px;
+    --padding-end: 20px;
+    --min-height: 54px;
+    font-size: 15px;
+    
+    &:not(:last-child) {
+      --border-color: #edf1f7;
+      --border-width: 0 0 1px 0;
+    }
+    
+    ion-label {
+      color: #58677d;
+      font-weight: 500;
+      margin-right: 12px;
+      flex: 0 0 140px;
+    }
+    
+    ion-text {
+      color: #333;
+      font-weight: 400;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    ion-badge {
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+  }
+  
+  .detail-section {
+    margin-bottom: 12px;
+  }
+  
+  .detail-section-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #58677d;
+    margin: 16px 20px 8px 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  
+  ion-item.long-text-item {
+    align-items: flex-start;
+    --min-height: unset;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    
+    ion-label {
+      margin-top: 8px;
+    }
+    
+    ion-text {
+      text-align: right;
+      white-space: normal;
+      max-width: 60%;
+      padding: 8px 0;
+    }
+  }
+  
+  
+  .amount {
+    color: #1976d2 !important;
+    font-weight: 600 !important;
+  }
+}
+.admin-reservation-card {
+  margin: 0.5rem auto 0.5rem auto;
+  max-width: 700px;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  box-shadow: 0 6px 28px rgba(25, 118, 210, 0.15);
+  background: #fff;
+  padding: 2rem 2.5rem 2rem 2.5rem; 
+}
+.admin-reservation-card ion-card-header,
+.admin-reservation-card ion-card-content {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  
+  border: none !important;
+}
+.admin-reservation-card ion-item {
+  margin-bottom: 1.5rem; 
+  background: #f4f8fb;
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(25, 118, 210, 0.06);
+  padding: 0.7rem 1.2rem;
+  border: 1px solid #e3eafc;
+}
+.admin-reservation-card .item-has-textarea {
+  background: #f0f4f8;
+}
+.submit-button {
+  margin-top: 2.2rem;
+  margin-bottom: 0.5rem;
+  padding: 0.9rem 0;
+  font-size: 1.13rem;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(25, 118, 210, 0.13);
+}
+
+.admin-reservation-card .section-title {
+  margin-bottom: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.admin-reservation-card {
+  margin: 0 auto;
+  max-width: 700px;
+  border-radius: 12px !important;
+  overflow: visible !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.admin-reservation-card ion-card-header {
+  background-color: #f8fafd;
+  border-bottom: 1px solid #edf1f7;
+  padding: 16px 20px;
+}
+
+.admin-reservation-card ion-card-content {
+  padding: 16px;
+  background: transparent !important;
+  border: none !important;
+}
+
+.admin-section-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #58677d;
+  margin: 16px 12px 8px 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.admin-reservation-card ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 54px;
+  margin-bottom: 1rem;
+  background: #f4f8fb;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(25, 118, 210, 0.05);
+  border: 1px solid #e3eafc;
+  
+  &:hover {
+    background: #f0f5fa;
+  }
+  
+  ion-label {
+    color: #58677d;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  
+  ion-input, ion-select, ion-textarea {
+    --color: #333;
+    font-weight: 400;
+    font-size: 1rem;
+    --padding-start: 0;
+    --padding-end: 0;
+  }
+}
+
+.admin-reservation-card .item-has-textarea {
+  --min-height: 100px;
+  background: #f0f4f8;
+}
+.submit-button {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  padding: 0.9rem 0;
+  font-size: 1.13rem;
+  font-weight: 500;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(25, 118, 210, 0.13);
+  --background: linear-gradient(90deg, #58a8ff 0%, #76b8ff 100%);
+  transition: opacity 0.2s, box-shadow 0.2s;
+  
+  &:hover:not([disabled]) {
+    --background: linear-gradient(90deg, #4a9df5 0%, #68aef8 100%);
+    box-shadow: 0 4px 15px rgba(25, 118, 210, 0.18);
+  }
+  
+  &[disabled] {
+    opacity: 0.7;
+  }
+}
+
+
+.summary-item {
+  background: #f0f7ff !important;
+  border: 1px solid #d5e3f7 !important;
+  --min-height: 48px;
+  
+  ion-label {
+    font-weight: 600;
+    color: #3c5d82;
+  }
+  
+  .amount {
+    color: #1976d2 !important;
+    font-weight: 600 !important;
+  }
+}
+
+
+.admin-section-title + ion-grid ion-item {
+  margin-bottom: 1.2rem;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  
+  ion-label {
+    font-size: 1rem;
+  }
+  
+  ion-select, ion-input {
+    margin-top: 4px;
+  }
+}
+
+.date-picker-row {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.date-picker-field {
+  flex: 1 1 220px;
+  min-width: 180px;
+  background: #f4f8fb;
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(25, 118, 210, 0.06);
+  border: 1px solid #e3eafc;
+  padding: 1.1rem 1.2rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.date-picker-label {
+  font-size: 1rem;
+  color: #1976d2;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+@media (max-width: 700px) {
+  .date-picker-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .date-picker-field {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+
+.simplified-header {
+  --background: linear-gradient(90deg, #58a8ff 0%, #76b8ff 100%) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  min-height: 60px;
+}
+
+.simplified-title {
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+  font-size: 1.2rem !important;
+  font-weight: 500 !important;
+  color: white !important;
+  letter-spacing: 0.3px;
+  padding: 6px 0;
+  text-align: center;
+}
+
+
+.admin-modal-header {
+  ion-toolbar {
+    --background: linear-gradient(90deg, #58a8ff 0%, #76b8ff 100%) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+}
+
+
+.add-reservation-modal {
+  --height: 90%;
+  --width: min(700px, 95%);
+  --border-radius: 16px;
+  --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+
+.equal-height-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.equal-height-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.equal-height-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  
+  ion-label, ion-select, ion-input {
+    width: 100%;
+  }
+  
+  ion-select, ion-input {
+    flex-grow: 1;
+  }
+}
+
+
+.date-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 15px 0;
+  padding: 0 15px;
+
+  .date-select-btn {
+    flex: 1;
+    max-width: 250px;
+    height: 45px;
+    --padding-start: 15px;
+    --padding-end: 15px;
+    font-size: 14px;
+    text-transform: none;
+    transition: all 0.3s ease;
+    margin: 0 10px;
+
+    &.selected {
+      --background: var(--ion-color-primary);
+      --color: var(--ion-color-light);
+      --border-color: var(--ion-color-primary);
+      font-weight: 500;
+      
+      ion-icon {
+        color: var(--ion-color-light);
+      }
+    }
+
+    &:not(.selected) {
+      &.date-filled {
+        --background: var(--ion-color-primary);
+        --color: var(--ion-color-light);
+        --border-color: var(--ion-color-primary);
+        opacity: 0.8;
+        
+        ion-icon {
+          color: var(--ion-color-light);
+        }
+      }
+    }
+
+    ion-icon {
+      margin-right: 8px;
+      transition: color 0.3s ease;
+    }
+  }
+
+  .date-arrow {
+    font-size: 20px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.calendar-container {
+  margin: 20px auto;
+  --background: transparent;
+  border: 2px solid var(--ion-color-primary);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 420px;
+  width: 90%;
+
+  ion-datetime {
+    width: 100%;
+    margin: 0 auto;
+    padding: 10px;
+    --background: var(--ion-color-light);
+    --title-color: var(--ion-color-primary);
+    --placeholder-color: var(--ion-color-primary);
+    --calendar-background: var(--ion-color-light);
+    
+    &::part(calendar-day) {
+      border-radius: 50%;
+    }
+
+    &::part(active) {
+      color: var(--ion-color-light);
+      background: var(--ion-color-primary);
+      font-weight: bold;
+    }
+
+    &::part(calendar-day):hover {
+      background: var(--ion-color-primary-tint);
+      color: var(--ion-color-light);
+    }
+  }
+}
+

@@ -1,0 +1,58 @@
+ion-tab-bar {
+  --background: var(--ion-color-light);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 4px 0;
+}
+
+ion-tab-button {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --color: var(--ion-color-medium);
+  --color-selected: var(--ion-color-primary);
+
+  ion-icon {
+    font-size: 24px;
+  }
+
+  ion-label {
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+}
+
+/* Tablet styles */
+@media (min-width: 768px) {
+  ion-tab-bar {
+    padding: 8px 0;
+  }
+
+  ion-tab-button {
+    --padding-start: 16px;
+    --padding-end: 16px;
+
+    ion-icon {
+      font-size: 28px;
+    }
+
+    ion-label {
+      font-size: 14px;
+    }
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 1024px) {
+  ion-tab-button {
+    --padding-start: 24px;
+    --padding-end: 24px;
+
+    ion-icon {
+      font-size: 32px;
+    }
+
+    ion-label {
+      font-size: 16px;
+    }
+  }
+}

@@ -1,0 +1,134 @@
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="container ion-padding">
+    <ion-toolbar class="title-toolbar">
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/"></ion-back-button>
+      </ion-buttons>
+      <ion-title>My Bookings</ion-title>
+      <ion-buttons slot="end">
+        <ion-button (click)="loadUserBookings()">
+          <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+
+    <div *ngIf="isLoading" class="ion-text-center ion-padding-top">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Loading your bookings...</p>
+    </div>
+
+    <div *ngIf="!isLoading && errorLoading" class="ion-text-center ion-padding error-message">
+      <ion-icon name="cloud-offline-outline" size="large" color="danger"></ion-icon>
+      <p>Could not load your bookings. Please try again.</p>
+      <ion-button fill="outline" (click)="loadUserBookings()">Retry</ion-button>
+    </div>
+
+    <div *ngIf="!isLoading && !errorLoading && userBookings.length === 0" class="ion-text-center ion-padding empty-state">
+      <ion-icon name="bed-outline" size="large" color="medium"></ion-icon>
+      <h2>No Bookings Yet</h2>
+      <p>You haven't made any reservations. Ready for your next getaway?</p>
+      <ion-button routerLink="/reservation" expand="block" fill="solid" color="primary">
+        Make a Reservation
+      </ion-button>
+    </div>
+
+    <ion-list *ngIf="!isLoading && !errorLoading && userBookings.length > 0" lines="none">
+      <ng-container *ngFor="let booking of userBookings; let i = index">
+
+        <ion-item-divider          *ngIf="i > 0 && getBookingStatus(booking.checkIn, booking.checkOut, booking.paymentStatus) === 'Canceled' && getBookingStatus(userBookings[i-1].checkIn, userBookings[i-1].checkOut, userBookings[i-1].paymentStatus) !== 'Canceled'"
+          color="light" class="status-divider">
+          <ion-label>Canceled Bookings</ion-label>
+        </ion-item-divider>
+
+        <ion-item-divider
+          *ngIf="i > 0 &&
+                 getBookingStatus(booking.checkIn, booking.checkOut, booking.paymentStatus) === 'Past' &&
+                 getBookingStatus(userBookings[i-1].checkIn, userBookings[i-1].checkOut, userBookings[i-1].paymentStatus) !== 'Past'"
+          color="light" class="status-divider">
+          <ion-label>Past Bookings</ion-label>
+        </ion-item-divider>
+
+        <ion-card class="booking-card" (click)="navigateToReservation(booking.id)">
+          <ion-card-header class="ion-no-padding">
+            <ion-item lines="none" class="card-header-info">
+              <ion-label slot="start" class="confirmation-id-label">
+                <h2 class="item-label-title">Conf. ID</h2>
+                <p class="item-label-value bold">{{ booking.id }}</p>
+              </ion-label>              <ion-chip [color]="getBookingStatus(booking.checkIn, booking.checkOut, booking.paymentStatus) === 'Paid' ? 'success' : getBookingStatus(booking.checkIn, booking.checkOut, booking.paymentStatus) === 'Pending' ? 'warning' : getBookingStatus(booking.checkIn, booking.checkOut, booking.paymentStatus) === 'Canceled' ? 'danger' : 'medium'" slot="end">
+                <ion-label>{{ getBookingStatus(booking.checkIn, booking.checkOut, booking.paymentStatus) }}</ion-label>
+              </ion-chip>
+            </ion-item>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-grid fixed>
+              <ion-row>
+                <ion-col size="12">
+                  <ion-item lines="none" class="data-item">
+                    <ion-label>
+                      <h2 class="item-label-title">Guest Name</h2>
+                      <p class="item-label-value">{{ booking.name }}</p>
+                    </ion-label>
+                  </ion-item>
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col size="12" size-md="6">
+                  <ion-item lines="none" class="data-item">
+                    <ion-label>
+                      <h2 class="item-label-title">Check-in</h2>
+                      <p class="item-label-value">{{ formatDate(booking.checkIn) }}</p>
+                    </ion-label>
+                  </ion-item>
+                </ion-col>
+                <ion-col size="12" size-md="6">
+                  <ion-item lines="none" class="data-item">
+                    <ion-label>
+                      <h2 class="item-label-title">Check-out</h2>
+                      <p class="item-label-value">{{ formatDate(booking.checkOut) }}</p>
+                    </ion-label>
+                  </ion-item>
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col size="12" size-md="6">
+                  <ion-item lines="none" class="data-item">
+                    <ion-label>
+                      <h2 class="item-label-title">Room</h2>
+                      <p class="item-label-value">{{ getRoomTypeName(booking.roomType) || 'Not specified' }}</p>
+                    </ion-label>
+                  </ion-item>
+                </ion-col>
+                <ion-col size="12" size-md="6">
+                  <ion-item lines="none" class="data-item">
+                    <ion-label>
+                      <h2 class="item-label-title">Guests</h2>
+                      <p class="item-label-value">{{ booking.guests }} (Adults: {{ booking.adults }}, Children: {{ booking.children }})</p>
+                    </ion-label>
+                  </ion-item>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+            <ion-row class="ion-justify-content-end action-buttons"
+                     *ngIf="getBookingStatus(booking.checkIn, booking.checkOut, booking.paymentStatus) !== 'Past' && getBookingStatus(booking.checkIn, booking.checkOut, booking.paymentStatus) !== 'Cancelled'">
+              <ion-button fill="outline" size="small" (click)="cancelBooking(booking.id)" color="danger">
+                <ion-icon slot="start" name="trash-outline"></ion-icon>
+                Cancel
+              </ion-button>
+            </ion-row>
+            <ion-row class="ion-justify-content-end action-buttons"
+                     *ngIf="getBookingStatus(booking.checkIn, booking.checkOut, booking.paymentStatus) === 'Past'">
+                <ion-button fill="outline" size="small" routerLink="/reservation" color="primary">
+                    <ion-icon slot="start" name="refresh-outline"></ion-icon>
+                    Rebook
+                </ion-button>
+            </ion-row>
+          </ion-card-content>
+        </ion-card>
+      </ng-container>
+    </ion-list>
+  </div>
+</ion-content>

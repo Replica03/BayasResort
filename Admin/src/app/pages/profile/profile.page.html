@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>My Profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="updateProfile()" [disabled]="!profileForm.valid || isLoading">
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        Save
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+    <div class="profile-card">
+      <div class="profile-photo-container">
+        <div class="profile-photo">
+          <img [src]="profileForm.get('photoURL')?.value || 'assets/default-avatar.png'"
+               alt="Profile photo"
+               (error)="handleImageError($event)">
+          <div class="photo-overlay">
+            <label for="photo-upload">
+              <ion-icon name="camera"></ion-icon>
+            </label>
+            <input type="file"
+                   id="photo-upload"
+                   accept="image/*"
+                   (change)="onPhotoSelect($event)"
+                   style="display: none">
+          </div>
+        </div>
+        <h2 class="profile-name">{{ profileForm.get('displayName')?.value || 'Admin User' }}</h2>
+        <p class="profile-role">Administrator</p>
+      </div>
+
+      <div class="profile-info-section">
+        <p class="section-title">Personal Information</p>
+        <ion-list>
+          <ion-item>
+            <ion-label position="stacked">
+              <h2>Display Name</h2>
+            </ion-label>
+            <ion-input formControlName="displayName" 
+                      type="text"
+                      [clearInput]="true"
+                      placeholder="Enter your name">
+            </ion-input>
+            <ion-note slot="error" 
+                     *ngIf="profileForm.get('displayName')?.errors?.['required'] && 
+                            profileForm.get('displayName')?.touched">
+              Display name is required
+            </ion-note>
+          </ion-item>          <ion-item>
+            <ion-label position="stacked">
+              <h2>Email Address</h2>
+            </ion-label>
+            <ion-input value="baluterainier18@gmail.com"
+                      type="email"
+                      readonly
+                      class="readonly"
+                      disabled>
+            </ion-input>
+            <ion-note color="medium">Email cannot be changed</ion-note>
+          </ion-item>
+
+          <ion-item lines="none">
+            <ion-label>
+              <h2>Role</h2>
+            </ion-label>
+            <ion-badge color="primary" slot="end">Administrator</ion-badge>
+          </ion-item>
+        </ion-list>
+      </div>
+    </div>    <p class="last-updated">
+      Last updated: {{ lastUpdated | date:'medium' }}
+    </p>
+  </form>
+
+  <ion-loading [isOpen]="isLoading" message="Updating profile..."></ion-loading>
+</ion-content>

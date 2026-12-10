@@ -1,0 +1,364 @@
+.resort-header {
+  ion-toolbar {
+    --background: transparent;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+  }
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  
+  .resort-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 10px;
+    background-color: var(--ion-color-light);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  
+  .resort-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ion-color-primary);
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  
+  ion-button {
+    margin: 0 2px;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    
+    ion-icon {
+      font-size: 22px;
+      color: var(--ion-color-dark);
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .resort-header ion-toolbar {
+    --padding-start: 24px;
+    --padding-end: 24px;
+  }
+  
+  .logo-container {
+    .resort-logo {
+      width: 42px;
+      height: 42px;
+    }
+    
+    .resort-name {
+      font-size: 1.3rem;
+    }
+  }
+  
+  .header-actions ion-button {
+    margin: 0 4px;
+    
+    ion-icon {
+      font-size: 24px;
+    }
+  }
+}
+
+// Common mixins and variables
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+:host {
+  --ion-padding: 16px;
+  --transition-speed: 0.3s;
+}
+
+.gallery-container {
+  padding: 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+// Segment styles for filtering
+ion-segment {
+  background: var(--ion-color-light);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  padding: 4px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+ion-segment-button {
+  --background: transparent;
+  --background-checked: var(--ion-color-primary);
+  --color: var(--ion-color-medium);
+  --color-checked: #ffffff;
+  --indicator-color: transparent;
+  min-height: 40px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+// Gallery Grid
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  padding: 16px 0;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  @media (min-width: 1200px) {
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 30px;
+  }
+}
+
+// Gallery Item
+.gallery-item {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+
+  .gallery-item-img-box {
+    position: relative;
+    width: 100%;
+    padding-top: 66.67%; // 3:2 aspect ratio
+    overflow: hidden;
+    cursor: pointer;
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  .gallery-title {
+    padding: 16px 16px 8px;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+  }
+
+  .gallery-description {
+    padding: 0 16px 16px;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ion-color-medium);
+    line-height: 1.4;
+    flex-grow: 1;
+  }
+
+  .gallery-thumbnails {
+    display: flex;
+    gap: 8px;
+    padding: 0 16px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all var(--transition-speed) ease;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+
+      &.selected-thumb {
+        border-color: var(--ion-color-primary);
+      }
+    }
+  }
+}
+
+// Image Overlay
+.image-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  cursor: pointer;
+
+  .overlay-content {
+    position: relative;
+    width: 90%;
+    height: 90%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+  }
+
+  .overlay-img-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .overlay-img {
+      max-width: 90%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+  }
+
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    font-size: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    &.left {
+      left: 20px;
+    }
+
+    &.right {
+      right: 20px;
+    }
+  }
+
+  .overlay-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+
+    .overlay-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .overlay-description {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin: 0;
+    }
+
+    .overlay-index {
+      position: absolute;
+      top: -40px;
+      right: 20px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+  }
+
+  .image-overlay {
+    .overlay-img-box .overlay-img {
+      max-width: 95%;
+      max-height: 70vh;
+    }
+
+    .nav-btn {
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+
+      &.left {
+        left: 10px;
+      }
+
+      &.right {
+        right: 10px;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

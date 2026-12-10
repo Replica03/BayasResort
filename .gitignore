@@ -1,0 +1,33 @@
+# Sensitive credentials & keys
+*serviceAccountKey*.json*
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+
+# Build & cache outputs
+dist/
+www/
+out-tsc/
+.angular/
+.ionic/
+platforms/
+plugins/
+
+# IDE & editor caches
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+.idea/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

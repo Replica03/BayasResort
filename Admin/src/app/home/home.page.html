@@ -1,0 +1,554 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary" class="main-toolbar enhanced-header">
+    <div class="header-left">
+      <img src="assets/images/pfp.png" alt="Bayas Resort" class="logo-img">
+      <div class="header-title-group">
+        <span class="main-title">Bayas Resort Admin</span>
+        <span class="subtitle">Resort Management Dashboard</span>
+      </div>
+    </div>      <ion-buttons slot="end" class="header-actions">
+        <ion-button fill="clear" class="notifications-btn" aria-label="Notifications" (click)="openNotifications()">
+          <ion-icon name="notifications-outline"></ion-icon>
+          <ion-badge *ngIf="unreadNotifications > 0" color="danger" class="notifications-badge">{{ unreadNotifications }}</ion-badge>
+        </ion-button>
+        <ion-button fill="clear" class="profile-btn" aria-label="Profile" (click)="openProfilePopover($event)">
+          <ion-icon name="person-circle-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="dashboard-content">
+  <!-- Quick Stats Cards -->
+  <div class="stats-row">
+    <ion-card class="stat-card stat-reservations">
+      <ion-card-header>
+        <ion-card-title><ion-icon name="bed-outline"></ion-icon> Reservations</ion-card-title>
+        <ion-card-content>
+          <div class="stat-main">{{ stats.reservations.allTime }}</div>
+          <div class="stat-sub">Today: <b>{{ stats.reservations.today }}</b> | Week: <b>{{ stats.reservations.week }}</b></div>
+        </ion-card-content>
+      </ion-card-header>
+    </ion-card>
+    <ion-card class="stat-card stat-guests">
+      <ion-card-header>
+        <ion-card-title><ion-icon name="people-outline"></ion-icon> Guests</ion-card-title>
+        <ion-card-content>
+          <div class="stat-main">{{ stats.guests }}</div>
+        </ion-card-content>
+      </ion-card-header>
+    </ion-card>
+    <ion-card class="stat-card stat-rooms">
+      <ion-card-header>
+        <ion-card-title><ion-icon name="business-outline"></ion-icon> Rooms</ion-card-title>
+        <ion-card-content>
+          <div class="stat-main">{{ stats.rooms.occupied }}/{{ stats.rooms.occupied + stats.rooms.available }}</div>
+          <div class="stat-sub">Occupied / Total</div>
+        </ion-card-content>
+      </ion-card-header>
+    </ion-card>
+    <ion-card class="stat-card stat-revenue">
+      <ion-card-header>
+        <ion-card-title><ion-icon name="cash-outline"></ion-icon> Revenue</ion-card-title>
+        <ion-card-content>
+          <div class="stat-main">₱{{ stats.revenue.today | number:'1.0-0' }}</div>
+          <div class="stat-sub">Month: ₱{{ stats.revenue.month | number:'1.0-0' }}</div>
+        </ion-card-content>
+      </ion-card-header>
+    </ion-card>
+  </div>
+
+  <!-- Reservation Management Shortcuts -->
+  <div class="shortcut-row-modern">
+    <div class="shortcut-card" (click)="addReservation()">
+      <ion-icon name="add-circle-outline" class="shortcut-icon add"></ion-icon>
+      <div class="shortcut-label">Add Reservation</div>
+    </div>
+    <div class="shortcut-card" (click)="viewCalendar()">
+      <ion-icon name="calendar-outline" class="shortcut-icon calendar"></ion-icon>
+      <div class="shortcut-label">Calendar</div>
+    </div>
+    <div class="shortcut-card" (click)="manageReservations()">
+      <ion-icon name="list-outline" class="shortcut-icon manage"></ion-icon>
+      <div class="shortcut-label">Manage Reservations</div>
+    </div>
+  </div>
+
+  <!-- Reservation Calendar -->
+  <ng-container *ngIf="calendarVisible">
+    <div class="calendar-container" *ngIf="!calendarLoading">
+      <div class="calendar-header">
+        <button (click)="prevMonth()">&lt;</button>
+        <span>{{ currentDate | date: 'MMMM yyyy' }}</span>
+        <button (click)="nextMonth()">&gt;</button>
+      </div>
+      <div class="calendar-grid">
+        <div class="calendar-row calendar-weekdays">
+          <div *ngFor="let day of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']" class="calendar-cell calendar-weekday">
+            {{ day }}
+          </div>
+        </div>
+        <div *ngFor="let week of weeks" class="calendar-row">
+          <div *ngFor="let day of week"
+               class="calendar-cell"
+               [class.today]="day.isToday"
+               [class.other-month]="!day.isCurrentMonth"
+               [class.booked]="day.reservations.length > 0"
+               [class.available]="day.reservations.length === 0"
+               (click)="openDay(day)">
+            <span class="date-number">{{ day.date.getDate() }}</span>
+            <span *ngIf="day.reservations.length > 0" class="dot"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ion-spinner *ngIf="calendarLoading" class="center-spinner" name="crescent"></ion-spinner>
+
+    <!-- Modal/Popover for reservations -->
+    <div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()"></div>
+    <div class="modal" *ngIf="showModal">
+      <h3>
+        Reservations for {{ selectedDay?.date | date: 'fullDate' }}
+      </h3>
+      <div *ngIf="selectedDay && selectedDay.reservations && selectedDay.reservations.length > 0; else noRes">
+        <ul>
+          <li *ngFor="let res of selectedDay.reservations">
+            <strong>{{ res.name }}</strong> ({{ getGuestCount(res) }} guest{{ getGuestCount(res) > 1 ? 's' : '' }})<br>
+            Status: {{ res.paymentStatus || 'N/A' }}<br>
+            <span *ngIf="res.checkIn && res.checkOut">
+              Stay: {{ res.checkIn | date:'MMM d, y' }} to {{ res.checkOut | date:'MMM d, y' }}
+            </span>
+          </li>
+        </ul>
+      </div>
+      <ng-template #noRes>
+        <p>No reservations for this day.</p>
+      </ng-template>
+      <button (click)="closeModal()">Close</button>
+    </div>
+  </ng-container>
+
+  <!-- Loading Spinner -->
+  <ion-spinner *ngIf="loading" class="center-spinner" name="crescent"></ion-spinner>
+
+  <!-- Recent Reservations Table/List -->
+  <ion-card class="reservation-list-card" *ngIf="!loading">
+    <ion-card-header>
+      <ion-card-title><ion-icon name="time-outline"></ion-icon> Recent Reservations</ion-card-title>
+    </ion-card-header>
+    <ion-grid class="reservation-table">
+      <ion-row class="reservation-header">
+        <ion-col size="4" class="text-left">Guest</ion-col>
+        <ion-col size="3">Date</ion-col>
+        <ion-col size="3">Status</ion-col>
+        <ion-col size="2">Action</ion-col>
+      </ion-row>
+      <ion-row *ngFor="let r of recentReservations" class="reservation-row">
+        <ion-col size="4" class="text-left">{{ r.name }}</ion-col>
+        <ion-col size="3">{{ r.checkIn | date:'MMM d, y' }}</ion-col>
+        <ion-col size="3">
+          <ion-badge [color]="r.paymentStatus === 'Paid' ? 'success' : r.paymentStatus === 'Confirmed' ? 'success' : r.paymentStatus === 'Pending' ? 'warning' : r.paymentStatus === 'Checked-in' ? 'tertiary' : r.paymentStatus === 'Checked-out' ? 'medium' : 'danger'">
+            {{ r.paymentStatus }}
+          </ion-badge>
+        </ion-col>
+        <ion-col size="2">
+          <ion-button size="small" fill="clear" (click)="viewReservation(r)" class="view-btn">
+            <ion-icon name="eye-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+
+  <!-- Notifications/Alerts -->
+  <ion-card class="notifications-card" *ngIf="!loading">
+    <ion-card-header>
+      <ion-card-title><ion-icon name="notifications-outline"></ion-icon> Recent Notifications</ion-card-title>
+    </ion-card-header>
+    <ion-list>
+      <ion-item *ngFor="let n of notifications" class="notif-item" (click)="viewNotificationDetails(n)" button>
+        <ion-icon [name]="n.icon" [color]="n.color" slot="start"></ion-icon>
+        <ion-label>
+          <h3>{{ n.title }}</h3>
+          <p class="notif-time">{{ n.time | date:'MMM d, y, h:mm a' }}</p>
+          <ion-note color="medium" *ngIf="n.reservation">
+            Room: {{ n.reservation['roomType'] }} | Guests: {{ n.reservation['guests'] || 1 }}
+          </ion-note>
+        </ion-label>
+        <ion-icon name="chevron-forward" slot="end" color="medium"></ion-icon>
+      </ion-item>
+      <ion-item *ngIf="notifications.length === 0" lines="none">
+        <ion-label color="medium" class="ion-text-center">
+          No new notifications
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+
+  <!-- Add Reservation Modal (Admin) -->
+  <ion-modal [isOpen]="showAddReservationModal" (didDismiss)="closeAddReservationModal()" class="add-reservation-modal">
+    <ng-template>
+      <ion-header class="admin-modal-header">
+        <ion-toolbar color="primary" class="simplified-header">
+          <ion-title class="simplified-title">
+            Add Reservation
+          </ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeAddReservationModal()">
+              <ion-icon name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="admin-add-reservation-content">
+        <form #adminReservationForm="ngForm" (ngSubmit)="submitAdminReservation()">
+          <ion-card class="admin-reservation-card">
+            <ion-card-content>
+              <!-- Guest Information Section -->
+              <div class="admin-section-title">Guest Information</div>
+              <ion-grid>
+                <ion-row>
+                  <ion-col size="12" size-md="6">
+                    <ion-item>
+                      <ion-label position="floating">Guest Name</ion-label>
+                      <ion-input required [(ngModel)]="adminReservationData.name" name="name"></ion-input>
+                    </ion-item>
+                  </ion-col>
+                  <ion-col size="12" size-md="6">
+                    <ion-item>
+                      <ion-label position="floating">Email</ion-label>
+                      <ion-input type="email" [(ngModel)]="adminReservationData.email" name="email"></ion-input>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col size="12" size-md="6">
+                    <ion-item>
+                      <ion-label position="floating">Phone</ion-label>
+                      <ion-input type="tel" [(ngModel)]="adminReservationData.phone" name="phone"></ion-input>
+                    </ion-item>
+                  </ion-col>
+                  <ion-col size="12" size-md="6">
+                    <ion-item>
+                      <ion-label position="floating">Room Type</ion-label>
+                      <ion-select required [(ngModel)]="adminReservationData.roomType" name="roomType" (ionChange)="onAdminReservationChange()">
+                        <ion-select-option *ngFor="let room of adminRoomTypes" [value]="room.value">
+                          {{ room.name }} - ₱{{ room.price }}/night
+                        </ion-select-option>
+                      </ion-select>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+
+              <!-- Booking Details Section -->
+              <div class="admin-section-title">Booking Details</div>
+              <!-- Date Picker Row: Check-in and Check-out -->
+              <div class="date-buttons">
+                <ion-button 
+                  [class.selected]="dateSelectionMode === 'checkIn'"
+                  [class.date-filled]="adminReservationData.checkIn && adminReservationData.checkOut && !dateSelectionMode"
+                  (click)="showCalendar('checkIn')" 
+                  fill="outline" 
+                  class="date-select-btn">
+                  <ion-icon name="calendar-outline" slot="start"></ion-icon>
+                  Check-in: {{ adminReservationData.checkIn ? (adminReservationData.checkIn | date:'MMM dd, yyyy') : 'Select date' }}
+                </ion-button>
+                <ion-icon name="arrow-forward-outline" class="date-arrow"></ion-icon>
+                <ion-button 
+                  [class.selected]="dateSelectionMode === 'checkOut'"
+                  [class.date-filled]="adminReservationData.checkIn && adminReservationData.checkOut && !dateSelectionMode"
+                  (click)="showCalendar('checkOut')" 
+                  fill="outline" 
+                  class="date-select-btn">
+                  <ion-icon name="calendar-outline" slot="start"></ion-icon>
+                  Check-out: {{ adminReservationData.checkOut ? (adminReservationData.checkOut | date:'MMM dd, yyyy') : 'Select date' }}
+                </ion-button>
+              </div>
+              
+              <ion-item *ngIf="showDatePicker" class="calendar-container">
+                <ion-datetime 
+                  presentation="date" 
+                  [min]="dateSelectionMode === 'checkIn' ? today : adminReservationData.checkIn"
+                  [(ngModel)]="selectedDate"
+                  name="datePicker"
+                  (ionChange)="onDateSelected($event)"
+                  class="single-calendar">
+                </ion-datetime>
+              </ion-item>
+              
+              <ion-grid>
+                <ion-row>
+                  <ion-col size="12" size-md="6">
+                    <ion-item>
+                      <ion-label position="floating">Adults</ion-label>
+                      <ion-input type="number" min="1" [(ngModel)]="adminReservationData.adults" name="adults"></ion-input>
+                    </ion-item>
+                  </ion-col>
+                  <ion-col size="12" size-md="6">
+                    <ion-item>
+                      <ion-label position="floating">Children</ion-label>
+                      <ion-input type="number" min="0" [(ngModel)]="adminReservationData.children" name="children"></ion-input>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+
+              <!-- Payment Information Section -->
+              <div class="admin-section-title">Payment Information</div>
+              <ion-grid>
+                <ion-row *ngIf="adminReservationData.roomType && adminNumberOfNights > 0">
+                  <ion-col size="12">
+                    <ion-item lines="none" class="summary-item">
+                      <ion-label>Summary</ion-label>
+                      <ion-text slot="end" class="amount">{{ adminSelectedRoomName }} × {{ adminNumberOfNights }} night(s) = <b>₱{{ adminTotalAmount | number:'1.2-2' }}</b></ion-text>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+                
+                <!-- Stacked payment fields in individual rows -->
+                <ion-row>
+                  <ion-col size="12">
+                    <ion-item>
+                      <ion-label position="floating">Total Amount</ion-label>
+                      <ion-input type="number" min="0" [(ngModel)]="adminReservationData.totalAmount" name="totalAmount" [value]="adminTotalAmount" readonly></ion-input>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col size="12">
+                    <ion-item>
+                      <ion-label position="floating">Payment Method</ion-label>
+                      <ion-select [(ngModel)]="adminReservationData.paymentMethod" name="paymentMethod">
+                        <ion-select-option value="gcash">GCash</ion-select-option>
+                        <ion-select-option value="paymaya">Maya</ion-select-option>
+                        <ion-select-option value="pay_at_resort">Pay at Resort</ion-select-option>
+                      </ion-select>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col size="12">
+                    <ion-item>
+                      <ion-label position="floating">Payment Status</ion-label>
+                      <ion-select [(ngModel)]="adminReservationData.paymentStatus" name="paymentStatus">
+                        <ion-select-option value="Pending">Pending</ion-select-option>
+                        <ion-select-option value="Paid">Paid</ion-select-option>
+                        <ion-select-option value="Cancelled">Cancelled</ion-select-option>
+                      </ion-select>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+
+              <!-- Additional Information Section -->
+              <div class="admin-section-title">Additional Information</div>
+              <ion-grid>
+                <ion-row>
+                  <ion-col size="12">
+                    <ion-item class="item-has-textarea">
+                      <ion-label position="floating">Special Requests</ion-label>
+                      <ion-textarea auto-grow="true" [(ngModel)]="adminReservationData.requests" name="requests"></ion-textarea>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col size="12">
+                    <ion-item class="item-has-textarea">
+                      <ion-label position="floating">Internal Notes</ion-label>
+                      <ion-textarea auto-grow="true" [(ngModel)]="adminReservationData.internalNotes" name="internalNotes"></ion-textarea>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+              
+              <ion-button expand="block" color="primary" type="submit" [disabled]="!adminReservationForm.form.valid" class="submit-button">Save Reservation</ion-button>
+            </ion-card-content>
+          </ion-card>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- Reservation Details Modal -->
+  <ion-modal [isOpen]="showReservationModal" (didDismiss)="closeReservationModal()" class="reservation-details-modal">
+    <ng-template>
+      <ion-header class="admin-modal-header">
+        <ion-toolbar color="primary" class="simplified-header">
+          <ion-title class="simplified-title">
+            Reservation Details
+          </ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeReservationModal()">
+              <ion-icon name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <ion-card *ngIf="selectedReservation">
+          <ion-card-header>
+            <ion-card-title>{{ selectedReservation.name }}</ion-card-title>
+            <ion-card-subtitle>{{ selectedReservation.checkIn | date:'fullDate' }}</ion-card-subtitle>
+          </ion-card-header>
+          
+          <ion-card-content>
+            <div class="detail-section">
+              <div class="detail-section-title">Guest Information</div>
+              <ion-list lines="full">
+                <ion-item>
+                  <ion-label>Guest Name</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.name }}</ion-text>
+                </ion-item>
+                <ion-item *ngIf="selectedReservation.email">
+                  <ion-label>Email</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.email }}</ion-text>
+                </ion-item>
+                <ion-item *ngIf="selectedReservation.phone">
+                  <ion-label>Phone</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.phone }}</ion-text>
+                </ion-item>
+              </ion-list>
+            </div>              <div class="detail-section">
+              <div class="detail-section-title">Reservation Details</div>
+              <ion-list lines="full">
+                <ion-item *ngIf="selectedReservation.id">
+                  <ion-label>Booking ID</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.id }}</ion-text>
+                </ion-item>
+                <ion-item>
+                  <ion-label>Status</ion-label>
+                  <ion-badge slot="end" [color]="selectedReservation.paymentStatus === 'Paid' ? 'success' : 
+                           selectedReservation.paymentStatus === 'Pending' ? 'warning' : 
+                           selectedReservation.paymentStatus === 'Cancelled' ? 'danger' : 
+                           selectedReservation.paymentStatus === 'Checked-in' ? 'tertiary' : 
+                           selectedReservation.paymentStatus === 'Checked-out' ? 'medium' : 'warning'">
+                    {{ selectedReservation.paymentStatus }}
+                  </ion-badge>
+                </ion-item>
+                <ion-item>
+                  <ion-label>Room Type</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.roomType || 'N/A' }}</ion-text>
+                </ion-item>
+                <ion-item>
+                  <ion-label>Check-in Date</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.checkIn ? (selectedReservation.checkIn | date:'fullDate') : 'N/A' }}</ion-text>
+                </ion-item>
+                <ion-item>
+                  <ion-label>Check-out Date</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.checkOut ? (selectedReservation.checkOut | date:'fullDate') : 'N/A' }}</ion-text>
+                </ion-item>
+                <ion-item *ngIf="selectedReservation.checkIn && selectedReservation.checkOut">
+                  <ion-label>Length of Stay</ion-label>
+                  <ion-text slot="end">{{ calculateNights(selectedReservation.checkIn, selectedReservation.checkOut) }} night(s)</ion-text>
+                </ion-item>
+                <ion-item>
+                  <ion-label>Adults</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.adults || 'N/A' }}</ion-text>
+                </ion-item>
+                <ion-item>
+                  <ion-label>Children</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.children || 'N/A' }}</ion-text>
+                </ion-item>
+                <ion-item>
+                  <ion-label>Total Guests</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.guests ?? 'N/A' }}</ion-text>
+                </ion-item>
+              </ion-list>
+            </div>
+            
+            <div class="detail-section">
+              <div class="detail-section-title">Payment Information</div>
+              <ion-list lines="full">
+                <ion-item *ngIf="selectedReservation.totalAmount">
+                  <ion-label>Total Amount</ion-label>
+                  <ion-text slot="end" class="amount">₱{{ selectedReservation.totalAmount | number:'1.2-2' }}</ion-text>
+                </ion-item>
+                <ion-item *ngIf="selectedReservation.paymentMethod">
+                  <ion-label>Payment Method</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.paymentMethod === 'gcash' ? 'GCash' : 
+                  selectedReservation.paymentMethod === 'paymaya' ? 'Maya' : 
+                  selectedReservation.paymentMethod === 'pay_at_resort' ? 'Pay at Resort' : 
+                  selectedReservation.paymentMethod }}</ion-text>
+                </ion-item>
+                <ion-item *ngIf="selectedReservation.paymentStatus">
+                  <ion-label>Payment Status</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.paymentStatus }}</ion-text>
+                </ion-item>
+                <ion-item *ngIf="selectedReservation.paymentDate">
+                  <ion-label>Payment Date</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.paymentDate | date:'mediumDate' }}</ion-text>
+                </ion-item>
+                <ion-item *ngIf="selectedReservation.referenceNumber">
+                  <ion-label>Reference Number</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.referenceNumber }}</ion-text>
+                </ion-item>
+              </ion-list>
+            </div>
+            
+            <div class="detail-section" *ngIf="selectedReservation.requests || selectedReservation.internalNotes">
+              <div class="detail-section-title">Additional Information</div>
+              <ion-list lines="full">
+                <ion-item *ngIf="selectedReservation.requests" class="long-text-item">
+                  <ion-label>Special Requests</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.requests }}</ion-text>
+                </ion-item>
+                <ion-item *ngIf="selectedReservation.internalNotes" class="long-text-item">
+                  <ion-label>Internal Notes</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.internalNotes }}</ion-text>
+                </ion-item>
+                <ion-item *ngIf="selectedReservation.createdAt">
+                  <ion-label>Booking Created</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.createdAt | date:'medium' }}</ion-text>
+                </ion-item>
+                <ion-item *ngIf="selectedReservation.updatedAt">
+                  <ion-label>Last Updated</ion-label>
+                  <ion-text slot="end">{{ selectedReservation.updatedAt | date:'medium' }}</ion-text>
+                </ion-item>
+              </ion-list>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- Notifications Modal -->
+  <ion-modal [isOpen]="showNotificationsModal" (didDismiss)="closeNotificationsModal()" class="notifications-modal">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>Notifications</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeNotificationsModal()">
+              <ion-icon name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="notifications-content">
+        <ion-list>
+          <ion-item *ngFor="let n of notifications" button (click)="viewNotificationDetails(n)" class="notification-item" [class.unread]="!n.read">
+            <ion-avatar slot="start">
+              <ion-icon [name]="n.icon" [color]="n.color" class="notification-icon"></ion-icon>
+            </ion-avatar>
+            <ion-label>
+              <h2>{{ n.title }}</h2>
+              <p>{{ n.time | date:'MMM d, y, h:mm a' }}</p>
+              <ion-note *ngIf="n.reservation" color="medium">
+                Room: {{ n.reservation.roomType }} | Guests: {{ getGuestCount(n.reservation) }}
+              </ion-note>
+            </ion-label>
+            <ion-icon name="chevron-forward" slot="end" color="medium"></ion-icon>
+          </ion-item>
+          <ion-item *ngIf="notifications.length === 0" lines="none">
+            <ion-label color="medium" class="ion-text-center">
+              No notifications
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

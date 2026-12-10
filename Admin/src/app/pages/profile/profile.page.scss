@@ -1,0 +1,167 @@
+:host {
+  --profile-photo-size: 160px;
+  --page-background: #f5f7fa;
+  --card-background: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+ion-content {
+  --background: var(--page-background);
+}
+
+.profile-card {
+  background: var(--card-background);
+  border-radius: 16px;
+  margin: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 16px var(--shadow-color);
+}
+
+.profile-photo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0 2rem;
+  text-align: center;
+
+  .profile-name {
+    margin-top: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+  }
+
+  .profile-role {
+    font-size: 0.9rem;
+    color: var(--ion-color-medium);
+    margin-top: 0.25rem;
+  }
+}
+
+.profile-photo {
+  position: relative;
+  width: var(--profile-photo-size);
+  height: var(--profile-photo-size);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 6px 16px var(--shadow-color);
+  border: 4px solid var(--card-background);
+  transition: transform 0.3s ease;
+  
+  &:hover {
+    transform: scale(1.02);
+    
+    .photo-overlay {
+      opacity: 1;
+    }
+  }
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4));
+    padding: 12px 0;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    ion-icon {
+      color: white;
+      font-size: 1.8rem;
+    }
+
+    label {
+      display: block;
+      cursor: pointer;
+    }
+  }
+}
+
+.profile-info-section {
+  margin-top: 1rem;
+  
+  .section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    margin: 1rem 0 0.5rem;
+    padding: 0 1rem;
+  }
+}
+
+ion-list {
+  background: transparent;
+  padding: 0;
+
+  ion-item {
+    --background: var(--card-background);
+    --border-radius: 12px;
+    margin: 8px 0;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    box-shadow: 0 2px 8px var(--shadow-color);
+
+    &::part(native) {
+      border-radius: 12px;
+    }
+
+    ion-label {
+      h2 {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--ion-color-medium);
+        margin-bottom: 4px;
+      }
+    }
+
+    ion-input {
+      font-size: 1rem;
+      --padding-start: 0;
+      
+      &.readonly {
+        opacity: 0.7;
+      }
+    }
+  }
+}
+
+ion-badge {
+  --padding-end: 12px;
+  --padding-start: 12px;
+  --padding-top: 6px;
+  --padding-bottom: 6px;
+  height: auto;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.last-updated {
+  text-align: center;
+  margin-top: 2rem;
+  color: var(--ion-color-medium);
+  font-size: 0.8rem;
+  padding: 0 1rem;
+}
+
+// Dark mode adjustments
+@media (prefers-color-scheme: dark) {
+  :host {
+    --page-background: var(--ion-background-color);
+    --card-background: rgba(var(--ion-color-light-rgb), 0.05);
+    --shadow-color: rgba(0, 0, 0, 0.2);
+  }
+
+  .profile-photo {
+    border-color: var(--card-background);
+  }
+}

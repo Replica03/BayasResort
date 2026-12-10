@@ -1,0 +1,1012 @@
+
+ion-content {
+  --background: var(--ion-background-color);
+  
+  @media (min-width: 1200px) {
+    --padding-start: calc(50% - 600px);
+    --padding-end: calc(50% - 600px);
+  }
+}
+
+.search-container {
+  padding: 16px;
+  background: var(--ion-color-light);
+}
+
+.section-title {
+  padding: 16px 16px 8px 16px;
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #333333;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  border-bottom: 2px solid var(--ion-color-primary);
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.featured-section {
+  margin-bottom: 24px;
+  padding: 0 16px;
+}
+
+.featured-slides {
+  width: 100%;
+  height: 100%;
+  padding: 20px 0;
+}
+
+.featured-card {
+  width: 240px;
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+  }
+
+  ion-card-header {
+    padding: 16px;
+  }
+
+  ion-card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+}
+
+.categories-section {
+  padding: 0 16px;
+  margin-bottom: 24px;
+}
+
+.category-card {
+  height: 120px;
+  margin: 8px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--ion-color-light);
+  transition: transform 0.2s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .category-icon {
+    font-size: 2rem;
+    color: var(--ion-color-primary);
+    margin-bottom: 8px;
+  }
+
+  ion-card-header {
+    padding: 8px;
+    text-align: center;
+  }
+
+  ion-card-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+}
+
+.popular-section {
+  padding: 0 16px;
+  margin-bottom: 24px;
+}
+
+ion-item {
+  --padding-start: 0;
+  --inner-padding-end: 16px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--ion-color-light);
+
+  ion-thumbnail {
+    width: 80px;
+    height: 80px;
+    margin: 8px;
+    border-radius: 8px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  ion-label {
+    h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: var(--ion-color-medium);
+    }
+  }
+
+  ion-badge {
+    padding: 6px 12px;
+    border-radius: 16px;
+  }
+}
+
+::ng-deep {
+  .swiper-pagination-bullet {
+    background: var(--ion-color-primary);
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    color: var(--ion-color-primary);
+  }
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    padding-left: 0;
+  }
+  
+  .featured-card {
+    width: 260px;
+    
+    img {
+      height: 160px;
+    }
+  }
+  
+  .review-card {
+    width: 340px;
+  }
+  
+  .pools-container, .reviews-container {
+    padding: 16px 0;
+    overflow-x: auto;
+    
+    &::after {
+      content: '';
+      padding-right: 16px;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-title {
+    font-size: 1.4rem;
+  }
+  
+  .section {
+    padding: 0 32px;
+    margin-bottom: 48px;
+  }
+  
+  .pools-container, .reviews-container {
+    overflow-x: auto;
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+}
+
+.resort-header {
+  ion-toolbar {
+    --background: transparent;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+  }
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  
+  .resort-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 10px;
+    background-color: var(--ion-color-light);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  
+  .resort-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ion-color-primary);
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  
+  ion-button {
+    margin: 0 2px;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    
+    ion-icon {
+      font-size: 22px;
+      color: var(--ion-color-dark);
+    }
+  }
+}
+
+.explore-content {
+  background: var(--ion-background-color);
+  padding-bottom: 24px;
+}
+
+/* Hero styles */
+.hero-container {
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+  
+.hero-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0) 100%);
+  padding: 32px 24px;
+  color: white;
+  text-align: center;
+  
+  h1 {
+    margin: 0 0 8px 0;
+    font-size: 2rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  p {
+    margin: 0 0 20px 0;
+    font-size: 1.1rem;
+    font-weight: 300;
+    opacity: 0.9;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  
+  ion-button {
+    max-width: 200px;
+    margin: 0 auto;
+    --border-radius: 24px;
+    --border-width: 2px;
+    font-weight: 600;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-image {
+    height: 360px;
+  }
+  
+  .hero-overlay {
+    padding: 40px 32px;
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+    
+    p {
+      font-size: 1.3rem;
+      margin-bottom: 24px;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-container {
+    padding: 32px;
+  }
+  
+  .hero-image {
+    height: 480px;
+  }
+  
+  .hero-overlay {
+    padding: 48px;
+    
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+    
+    p {
+      font-size: 1.5rem;
+      max-width: 600px;
+      margin: 0 auto 32px auto;
+    }
+    
+    ion-button {
+      max-width: 240px;
+      --padding-top: 16px;
+      --padding-bottom: 16px;
+      font-size: 1.1rem;
+    }
+  }
+}
+
+.section {
+  margin-bottom: 32px;
+  padding: 0 24px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.featured-pools {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--ion-color-medium);
+    border-radius: 3px;
+  }
+  .pool-card {
+    min-width: 140px;
+    max-width: 220px;
+    background: var(--ion-color-light);
+    border-radius: 12px;
+    box-shadow: var(--ion-card-box-shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    scroll-snap-align: start;
+    img {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 12px 12px 0 0;
+    }
+    .pool-label {
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ion-color-dark);
+      text-align: center;
+    }
+  }
+}
+
+.reviews-horizontal {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--ion-color-medium);
+    border-radius: 3px;
+  }
+}
+
+.amenities-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  li {
+    display: flex;
+    align-items: center;
+    background: var(--ion-color-light);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    box-shadow: var(--ion-card-box-shadow);
+    ion-icon {
+      font-size: 1.3rem;
+      color: var(--ion-color-primary);
+      margin-right: 8px;
+    }
+  }
+}
+
+.location-map {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  iframe {
+    border-radius: 12px;
+    box-shadow: var(--ion-card-box-shadow);
+  }
+}
+
+@media (max-width: 599px) {
+  .section {
+    padding: 0 2vw;
+  }
+  .hero-image img {
+    min-height: 120px;
+    height: 32vw;
+    max-height: 180px;
+  }
+  .featured-pools .pool-card, .reviews-horizontal .review-card {
+    min-width: 70vw;
+    max-width: 90vw;
+  }
+}
+
+@media (min-width: 600px) {
+  .hero-image img {
+    height: 240px;
+    max-width: 700px;
+  }
+  .location-map iframe {
+    height: 280px;
+    max-width: 600px;
+  }
+  .featured-pools .pool-card {
+    min-width: 180px;
+    max-width: 260px;
+  }
+  .reviews-horizontal .review-card {
+    min-width: 260px;
+    max-width: 340px;
+  }
+  .section {
+    padding: 0 6vw;
+  }
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding: 0 0;
+    max-width: 900px;
+  }
+  .hero-image img {
+    max-width: 900px;
+  }
+  .location-map iframe {
+    max-width: 900px;
+  }
+}
+
+.amenity-card {
+  margin: 8px;
+  height: 120px;
+  border-radius: 16px;
+  
+  ion-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 16px;
+  }
+  
+  ion-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+  
+  ion-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+}
+
+.map-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+  
+  ion-card {
+    width: 100%;
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+}
+
+.pools-container {
+  display: flex;
+  overflow-x: auto;
+  padding: 16px 0;
+  scroll-snap-type: x mandatory;
+  gap: 24px;
+  width: 100%;
+  
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: var(--ion-color-medium);
+    border-radius: 3px;
+  }
+  
+  .featured-card {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+  }
+}
+
+
+.reviews-container {
+  display: flex;
+  overflow-x: auto;
+  padding: 16px 0;
+  scroll-snap-type: x mandatory;
+  gap: 24px;
+  width: 100%;
+  
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: var(--ion-color-medium);
+    border-radius: 3px;
+  }
+}
+
+
+@media (min-width: 768px) {
+  .pools-container, .reviews-container {
+    padding: 16px 0;
+    overflow-x: auto;
+    
+    &::after {
+      content: '';
+      padding-right: 16px;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-title {
+    padding-left: 0;
+    margin-bottom: 24px;
+  }
+  
+  .section {
+    padding: 0 32px;
+    margin-bottom: 48px;
+  }
+  
+  .hero-container {
+    padding: 32px;
+    
+    .hero-image {
+      height: 360px;
+    }
+  }
+  
+
+  .pools-container, .reviews-container {
+    overflow-x: auto;
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+}
+
+@media (min-width: 1200px) {
+  .pools-container, .reviews-container {
+    padding-left: 0;
+    padding-right: 0;
+    
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+}
+
+ion-grid {
+  padding: 16px 0;
+}
+
+ion-row {
+  margin: 0 -8px;
+}
+
+ion-col {
+  padding: 8px;
+}
+
+
+@media (min-width: 768px) {
+  .resort-header ion-toolbar {
+    --padding-start: 24px;
+    --padding-end: 24px;
+  }
+  
+  .logo-container {
+    .resort-logo {
+      width: 42px;
+      height: 42px;
+    }
+    
+    .resort-name {
+      font-size: 1.3rem;
+    }
+  }
+  
+  .header-actions ion-button {
+    margin: 0 4px;
+    
+    ion-icon {
+      font-size: 24px;
+    }
+  }
+}
+
+.pools-container, .reviews-container, .featured-pools, .reviews-horizontal {
+  overflow-x: auto;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
+}
+.pools-container::-webkit-scrollbar,
+.reviews-container::-webkit-scrollbar,
+.featured-pools::-webkit-scrollbar,
+.reviews-horizontal::-webkit-scrollbar {
+  display: none; 
+}
+
+.reviews-section {
+  margin: 20px 0;
+  padding: 0 16px;
+
+  .review-form-card {
+    margin-bottom: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+
+      ion-avatar {
+        width: 40px;
+        height: 40px;
+        margin-right: 12px;
+      }
+
+      .review-email {
+        font-size: 0.9em;
+        color: var(--ion-color-medium);
+      }
+    }
+
+    .rating-container {
+      display: flex;
+      justify-content: center;
+      margin: 16px 0;
+    }
+  }
+
+  .reviews-list {
+    background: transparent;
+
+    .review-item {
+      --background: var(--ion-color-light);
+      margin-bottom: 12px;
+      border-radius: 8px;
+
+      ion-avatar {
+        width: 48px;
+        height: 48px;
+      }
+
+      .review-content {
+        h3 {
+          margin: 0;
+          font-size: 0.9em;
+          font-weight: 500;
+        }
+
+        .rating-display {
+          display: flex;
+          align-items: center;
+          margin: 4px 0;
+          
+          .review-date {
+            margin-left: 8px;
+            font-size: 0.8em;
+            color: var(--ion-color-medium);
+          }
+        }
+
+        p {
+          margin: 8px 0 0;
+          font-size: 0.9em;
+          color: var(--ion-color-dark);
+          line-height: 1.4;
+        }
+      }
+    }
+  }
+}
+
+.star-icon {
+  font-size: 24px;
+  padding: 0 4px;
+  color: var(--ion-color-warning);
+  cursor: pointer;
+  
+  &:not([name="star"]) {
+    opacity: 0.5;
+  }
+}
+
+.reviews-section {
+  padding: 16px;
+
+  .section-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--ion-color-dark);
+  }
+
+  .review-form-card {
+    margin-bottom: 20px;
+    
+    .review-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+
+      ion-avatar {
+        width: 40px;
+        height: 40px;
+        margin-right: 12px;
+      }
+
+      .review-email {
+        color: var(--ion-color-medium);
+        font-size: 14px;
+      }
+    }
+
+    .rating-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+
+      .star-icon {
+        font-size: 24px;
+        color: var(--ion-color-warning);
+        margin: 0 4px;
+        cursor: pointer;
+      }
+    }
+  }
+
+  .reviews-list {
+    .review-item {
+      --padding-start: 8px;
+      --padding-end: 8px;
+      margin-bottom: 12px;
+
+      ion-avatar {
+        margin-right: 12px;
+      }
+
+      .review-content {
+        h3 {
+          margin: 0;
+          font-size: 14px;
+          font-weight: 600;
+          color: var(--ion-color-dark);
+        }
+
+        .rating-display {
+          display: flex;
+          align-items: center;
+          margin: 4px 0;
+
+          ion-icon {
+            font-size: 16px;
+            color: var(--ion-color-warning);
+          }
+
+          .review-date {
+            margin-left: 8px;
+            font-size: 12px;
+            color: var(--ion-color-medium);
+          }
+        }
+
+        p {
+          margin: 8px 0 0;
+          font-size: 14px;
+          color: var(--ion-color-medium-shade);
+          white-space: pre-wrap;
+        }
+      }
+    }
+  }
+}
+
+.rating-summary {
+  margin-bottom: 16px;
+  
+  .average-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    
+    .rating-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--ion-color-dark);
+    }
+    
+    .rating-display {
+      margin: 8px 0;
+      
+      ion-icon {
+        font-size: 1.5rem;
+      }
+    }
+    
+    .review-count {
+      color: var(--ion-color-medium);
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.rating-input {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+  
+  .star-icon {
+    font-size: 2rem;
+    margin: 0 4px;
+    cursor: pointer;
+  }
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.review-card {
+  margin-bottom: 16px;
+  
+  .review-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    
+    ion-avatar {
+      width: 40px;
+      height: 40px;
+      margin-right: 12px;
+    }
+    
+    .review-info {
+      h3 {
+        margin: 0;
+        font-weight: 600;
+      }
+      
+      .review-date {
+        font-size: 0.8rem;
+        color: var(--ion-color-medium);
+      }
+    }
+  }
+  
+  .rating-display {
+    margin-bottom: 8px;
+    
+    ion-icon {
+      font-size: 1.2rem;
+      margin-right: 2px;
+    }
+  }
+  
+  .review-text {
+    color: var(--ion-color-dark);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  
+  .review-actions {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid var(--ion-color-light-shade);
+    padding-top: 8px;
+    margin-top: 8px;
+  }
+}
+
+.login-prompt {
+  text-align: center;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.empty-reviews {
+  width: 100%; 
+  margin-top: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+
+  ion-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    min-height: 150px; 
+  }
+
+  ion-icon {
+    font-size: 3rem; 
+    margin-bottom: 16px;
+    color: var(--ion-color-medium-shade);
+  }
+
+  p {
+    font-size: 1rem;
+    color: var(--ion-color-medium-shade);
+    max-width: 80%;
+  }
+}

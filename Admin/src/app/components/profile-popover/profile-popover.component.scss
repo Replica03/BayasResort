@@ -1,0 +1,120 @@
+.profile-popover-list {
+  .user-info {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --padding-top: 1rem;
+    --padding-bottom: 1rem;
+    --background: var(--ion-color-light);
+    
+    .profile-pic-container {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--ion-color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      .profile-icon {
+        font-size: 1.8em;
+        color: var(--ion-color-medium);
+      }
+
+      .profile-pic {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    ion-label {
+      h2 {
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      p {
+        color: var(--ion-color-medium);
+      }
+    }
+  }
+  ion-item {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    ion-icon[slot="start"] {
+      margin-right: 8px;
+      font-size: 20px;
+    }
+  }
+  .logout-item {
+    border-top: 1px solid var(--ion-color-light-shade);
+    margin-top: 8px;
+    ion-icon {
+      font-size: 1.2em;
+    }
+  }
+  .user-email {
+    color: var(--ion-color-medium);
+    font-size: 0.9em;
+    margin-bottom: 0.5rem;
+  }
+  .popover-divider {
+    height: 1px;
+    background: var(--ion-color-light);
+    margin: 0.5rem 0;
+  }
+  .menu-item {
+    --padding-start: 1rem;
+    .item-note {
+      font-size: 0.8em;
+      color: var(--ion-color-medium);
+      margin-top: 0.2rem;
+    }
+  }
+}
+
+.profile-photo-container {
+  position: relative;
+  width: var(--profile-photo-size, 48px);
+  height: var(--profile-photo-size, 48px);
+  
+  &.loading {
+    opacity: 0.7;
+  }
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  background: var(--ion-color-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+  
+  &.loaded img {
+    opacity: 1;
+  }
+
+  .profile-icon {
+    font-size: 24px;
+    color: var(--ion-color-medium);
+  }
+
+  ion-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+  }
+}

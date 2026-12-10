@@ -1,0 +1,195 @@
+<app-header></app-header>
+
+<ion-content>
+  <div class="hero-container">
+    <div class="hero-wrapper">
+      <img src="assets/images/resort.JPG" alt="Resort" class="hero-image">
+      <div class="hero-overlay">
+  <h1>Bayas Resort</h1>
+  <p>Experience paradise in the heart of Pampanga</p>
+  <ion-button expand="block" color="light" fill="outline" (click)="goToReservation()">Book Now</ion-button>
+</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Featured</h2>
+    <div class="pools-container">
+      <ion-card class="featured-card" *ngFor="let pool of featuredPools">
+        <img [src]="pool.image" [alt]="pool.name">
+        <ion-card-header>
+          <ion-card-title>{{ pool.name }}</ion-card-title>
+        </ion-card-header>
+      </ion-card>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Amenities</h2>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6" size-md="4" size-lg="3" *ngFor="let amenity of amenities">
+          <ion-card class="amenity-card">
+            <ion-card-content>
+              <ion-icon [name]="amenity.icon" color="primary"></ion-icon>
+              <ion-card-title>{{ amenity.name }}</ion-card-title>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>  <div class="section">
+    <h2 class="section-title">Guest Reviews</h2>
+    
+    <ion-card class="rating-summary" *ngIf="resortStats.totalReviews > 0">
+      <ion-card-content>
+        <div class="average-rating">
+          <div class="rating-number">{{ resortStats.averageRating | number:'1.1-1' }}</div>
+          <div class="rating-display">
+            <ion-icon 
+              *ngFor="let star of [1,2,3,4,5]"
+              [name]="star <= resortStats.averageRating ? 'star' : (star <= resortStats.averageRating+0.5 ? 'star-half' : 'star-outline')"
+              color="warning">
+            </ion-icon>
+          </div>
+          <div class="review-count">Based on {{ resortStats.totalReviews }} {{ resortStats.totalReviews === 1 ? 'review' : 'reviews' }}</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+    
+
+    <div class="filter-container" *ngIf="guestReviews.length > 0">
+      <ion-segment [(ngModel)]="ratingFilter" (ionChange)="filterReviews()">
+        <ion-segment-button value="all">
+          <ion-label>All</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="5">
+          <ion-icon name="star"></ion-icon>
+          <ion-label>5</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="4">
+          <ion-icon name="star"></ion-icon>
+          <ion-label>4</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="3">
+          <ion-icon name="star"></ion-icon>
+          <ion-label>3</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="1-2">
+          <ion-icon name="star"></ion-icon>
+          <ion-label>1-2</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+    
+    <ion-card *ngIf="canWriteReview"> 
+      <ion-card-header>
+        <ion-card-title>{{ editingReview ? 'Edit Your Review' : 'Write a Review' }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="rating-input">
+          <ion-icon 
+            *ngFor="let star of [1,2,3,4,5]"
+            [name]="star <= newReview.rating ? 'star' : 'star-outline'"
+            (click)="setRating(star)"
+            color="warning"
+            class="star-icon">
+          </ion-icon>
+        </div>
+        
+        <ion-item>
+          <ion-textarea
+            placeholder="Share your experience at our resort..."
+            [(ngModel)]="newReview.comment"
+            rows="3">
+          </ion-textarea>
+        </ion-item>
+        
+        <div class="button-group">
+          <ion-button *ngIf="!editingReview" expand="block" (click)="submitReview()" class="submit-button">
+            Submit Review
+          </ion-button>
+          <ng-container *ngIf="editingReview">
+            <ion-button expand="block" (click)="submitReview()" color="success">
+              Update Review
+            </ion-button>
+            <ion-button expand="block" (click)="cancelEdit()" color="medium" fill="outline">
+              Cancel
+            </ion-button>
+          </ng-container>
+        </div>
+      </ion-card-content>
+    </ion-card>
+    
+    <!-- Login prompt -->
+    <ion-card *ngIf="!isLoggedIn" class="login-prompt">
+      <ion-card-content>
+        <ion-icon name="person-circle-outline" color="primary"></ion-icon>
+        <p>Sign in to leave a review</p>
+        <ion-button expand="block" (click)="showLoginAlert()" fill="outline">
+          Sign In
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+    
+    <div class="reviews-container">
+      <ion-card class="review-card" *ngFor="let review of filteredReviews">
+        <ion-card-content>
+          <div class="review-header">
+            <ion-avatar>
+              <img [src]="review.avatar" [alt]="review.userName">
+            </ion-avatar>
+            <div class="review-info">
+              <h3>{{ review.userName }}</h3>
+              <div class="review-date">{{ review.date | date:'mediumDate' }}</div>
+            </div>
+          </div>
+          
+          <div class="rating-display">
+            <ion-icon 
+              *ngFor="let star of [1,2,3,4,5]"
+              [name]="star <= review.rating ? 'star' : 'star-outline'"
+              color="warning">
+            </ion-icon>
+          </div>
+          
+          <p class="review-text">{{ review.comment }}</p>
+          
+<div class="review-actions" *ngIf="isUserReview(review)">
+            <ion-button fill="clear" size="small" color="primary" (click)="editReview(review)">
+              <ion-icon name="create-outline" slot="start"></ion-icon>
+              Edit
+            </ion-button>
+            <ion-button fill="clear" size="small" color="danger" (click)="deleteReview(review.id!)" *ngIf="review.id">
+              <ion-icon name="trash-outline" slot="start"></ion-icon>
+              Delete
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+      
+      <ion-card *ngIf="filteredReviews.length === 0 && guestReviews.length > 0" class="empty-reviews empty-reviews-filtered">
+        <ion-card-content>
+          <ion-icon name="funnel-outline" color="medium"></ion-icon>
+          <p>No reviews matching the selected filter.</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card *ngIf="guestReviews.length === 0" class="empty-reviews empty-reviews-initial">
+        <ion-card-content>
+          <ion-icon name="chatbubble-outline" color="medium"></ion-icon>
+          <p>No reviews yet. Be the first to share your experience!</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Location</h2>
+    <div class="map-container">
+      <ion-card>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3851.9882355536296!2d120.6180146!3d15.0735344!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f63e11dc1371%3A0x476e2f3dd2d26ea4!2s4MJC%2B4HJ%2C%20Mexico%2C%20Pampanga!5e0!3m2!1sen!2sph!4v1625819364976!5m2!1sen!2sph" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

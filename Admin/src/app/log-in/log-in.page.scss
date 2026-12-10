@@ -1,0 +1,330 @@
+ion-content {
+  position: relative;
+  min-height: 100vh;
+  --background: transparent !important;
+
+  .login-bg {
+    position: fixed;
+    z-index: 0;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background:
+      linear-gradient(135deg, rgba(30, 41, 59, 0.92) 0%, rgba(37, 99, 235, 0.92) 100%),
+      url('/assets/images/resort.JPG') center/cover no-repeat;
+    opacity: 0.85;
+    filter: blur(1.2px) saturate(1.1);
+    pointer-events: none;
+  }
+
+  .login-container {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .logo-section {
+    text-align: center;
+    margin-bottom: 3rem; // More spacing 
+
+    .logo {
+      width: 120px; // Larger logo
+      height: 120px;
+      object-fit: contain;
+      margin-bottom: 1rem;
+      border-radius: 24px; // Square with rounded corners - modern design trend
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12); // Subtle, spread-out shadow
+      background: #fafafa; // Very light gray background for the logo
+      padding: 15px; // Padding inside the logo container
+    }
+
+    h1 {
+      color: #0a1433;
+      margin: 0;
+      font-size: 2rem; // Larger
+      font-weight: 800; // Extra bold
+      letter-spacing: -0.5px; // Tighter letter spacing, modern trend
+      text-shadow: 0 2px 8px #fff, 0 1px 2px #fff;
+    }
+
+    p {
+      color: #fff !important;
+      margin: 0.6rem 0 0;
+      font-size: 1.1rem;
+      letter-spacing: -0.2px; // Slight letter spacing adjustment
+      font-weight: 400;
+      text-shadow: 0 2px 8px #000, 0 1px 2px #000;
+      background: none;
+      border-radius: 0;
+      padding: 0;
+      display: inline;
+    }
+  }
+
+  .login-form {
+    width: 100%;
+    max-width: 400px;
+
+    ion-card {
+      background: #ffffff;
+      border-radius: 24px; // More rounded corners, modern trend
+      box-shadow: rgba(17, 12, 46, 0.05) 0px 12px 40px 0px; // Modern box shadow style
+      margin: 0;
+      padding: 24px; // More padding
+      border: 1px solid rgba(229, 231, 235, 0.8); // Very subtle border
+    }
+
+    ion-item {
+      --background: #f9fafb; // Very light gray background
+      --border-color: transparent; // No visible border
+      --highlight-color-focused: #111; // Almost black when focused
+      --padding-start: 12px;
+      --inner-padding-end: 12px;
+      border-radius: 12px; // Rounded corners
+      margin-bottom: 20px; // More spacing between fields
+      overflow: hidden; // Ensure radius is respected
+
+      &.ion-invalid.ion-touched {
+        --background: rgba(254, 226, 226, 0.5); // Very light red background for errors
+        --border-color: transparent;
+      }
+      
+      &:focus-within {
+        --background: #fff; // White background when focused
+        box-shadow: rgba(0, 0, 0, 0.04) 0px 3px 8px; // Subtle shadow on focus
+      }
+    }
+
+    ion-label[position="floating"] {
+      color: #6b7280; // Medium gray for labels
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    
+    ion-input {
+      --padding-start: 16px;
+      --padding-end: 16px;
+      font-size: 1.05rem;
+      --color: #111827; // Near black text
+      font-weight: 500; // Medium weight text
+    }
+
+    .password-toggle {
+      opacity: 0.75;
+      transition: all 0.2s ease;
+      color: #6b7280;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      
+      &:hover {
+        opacity: 1;
+        color: #000;
+      }
+      
+      ion-icon {
+        font-size: 1.5rem;
+      }
+    }
+
+    .login-button {
+      margin: 2.5rem 0 1.5rem;
+      --border-radius: 12px;
+      --background: #2563eb; // Blue when enabled
+      --background-activated: #1e3a8a; // Darker blue on press
+      --background-hover: #1d4ed8; // Slightly lighter blue on hover
+      --color: #fff;
+      --box-shadow: none; // Flat design, no shadow
+      min-height: 52px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0px;
+      text-transform: none; // No text transform, more modern
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px 0 rgba(37,99,235,0.15);
+
+      &:disabled,
+      [disabled] {
+        --background: #b6c3e2 !important; // Muted blue when disabled
+        --color: #fff !important;
+        opacity: 0.7;
+        box-shadow: none;
+        cursor: not-allowed;
+      }
+    }
+
+    .forgot-password {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      --color: #6b7280;
+      text-transform: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+
+      &:hover {
+        --color: #000;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  ion-note[slot="error"] {
+    color: #ef4444; // Brighter red for errors
+    font-size: 0.8rem;
+    padding-left: 16px;
+    padding-top: 4px;
+    font-weight: 500; // Medium weight for error text
+  }
+
+  .logo-section h1,
+  .logo-section p {
+    color: #fff !important;
+    text-shadow: 0 2px 8px #000, 0 1px 2px #000;
+    background: none;
+  }
+
+  // Reset password alert styles
+  .reset-password-alert {
+    .alert-wrapper {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+      padding: 0 0 8px 0;
+      max-width: 95vw;
+    }
+
+    .alert-head {
+      background: linear-gradient(135deg, #2563eb 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 18px 18px 0 0;
+      padding: 18px 20px 10px 20px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      text-align: center;
+    }
+
+    .reset-password-message {
+      color: #1e293b;
+      font-size: 1rem;
+      padding: 12px 20px 0 20px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .alert-input {
+      background: #f3f6fa;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      color: #1e293b;
+      font-size: 1rem;
+      margin: 12px 20px 0 20px;
+      padding: 10px 12px;
+    }
+
+    .alert-button {
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 8px;
+      margin: 0 8px 8px 8px;
+      min-width: 90px;
+    }
+
+    .alert-button-cancel {
+      background: #e5e7eb;
+      color: #1e293b;
+    }
+
+    .alert-button-reset {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .alert-button-reset:active {
+      background: #1e293b;
+      color: #fff;
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 576px) {
+  ion-content {
+    .logo-section {
+      margin-bottom: 2.5rem;
+      
+      .logo {
+        width: 100px;
+        height: 100px;
+        padding: 12px;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+    }
+    
+    .login-form {
+      ion-card {
+        padding: 20px;
+      }
+      
+      ion-item {
+        margin-bottom: 16px;
+      }
+      
+      .login-button {
+        min-height: 50px;
+      }
+    }
+  }
+}
+
+// Remove toolbar styles - as requested
+ion-toolbar {
+  display: none; // Hide the toolbar completely
+}
+
+// Adjust content padding now that toolbar is gone
+.ion-padding {
+  padding-top: var(--ion-safe-area-top);
+}
+
+// Style for the spinner inside the button
+.login-button ion-spinner {
+  width: 24px;
+  height: 24px;
+}
+
+// General focus outline for accessibility
+*:focus {
+  outline: none; // Remove default focus outline
+}
+
+// Animations for a more modern feel
+.login-form ion-card {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.logo-section {
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

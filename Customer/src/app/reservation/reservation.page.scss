@@ -1,0 +1,1032 @@
+.resort-header {
+  ion-toolbar {
+    --background: transparent;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+  }
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  
+  .resort-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 10px;
+    background-color: var(--ion-color-light);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  
+  .resort-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ion-color-primary);
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  
+  ion-button {
+    margin: 0 2px;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    
+    ion-icon {
+      font-size: 22px;
+      color: var(--ion-color-dark);
+    }
+  }
+}
+
+.reservation-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  
+  h1 {
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--ion-color-primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+    text-align: center;
+  }
+  
+  > p {
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    color: var(--ion-color-medium);
+    margin-bottom: 32px;
+    font-size: 1rem;
+    line-height: 1.5;
+    max-width: 650px;
+    text-align: center; 
+    margin-left: auto; 
+    margin-right: auto;
+  }
+}
+
+.coming-soon {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: var(--ion-color-light);
+  border-radius: 16px;
+  margin-top: 32px;
+  
+  .calendar-icon {
+    font-size: 64px;
+    color: var(--ion-color-primary);
+    margin-bottom: 16px;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--ion-color-dark);
+  }
+  
+  p {
+    margin-bottom: 24px;
+    color: var(--ion-color-medium);
+  }
+  
+  ion-button {
+    max-width: 250px;
+    margin: 0 auto;
+  }
+}
+
+.reservation-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+  overflow: hidden;
+  
+  ion-card-header {
+    background-color: var(--ion-color-light);
+    padding: 16px;
+  }
+  
+  ion-card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+  }
+  
+  ion-card-content {
+    padding: 28px 24px 24px 24px; /* Adjusted padding */
+    background: #fff;
+    border-radius: 0 0 18px 18px;
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Increased gap */
+}
+
+form ion-item {
+  --background: transparent;
+  --border-color: rgba(0, 0, 0, 0.1); // Reverted to original subtle border
+  --border-width: 1px;
+  --border-radius: 8px;
+  --padding-start: 12px;
+  margin-bottom: 8px;
+}
+
+ion-item {
+  --background: #f9f9f9; 
+  --border-radius: 12px;
+  --padding-start: 12px; 
+  --inner-padding-end: 12px;
+  margin-bottom: 8px; 
+  box-shadow: none; 
+  border: 1px solid var(--ion-color-medium-tint); 
+}
+
+ion-label[position="floating"] {
+  font-size: 0.95rem; 
+  color: var(--ion-color-primary);
+  font-weight: 500;
+}
+
+ion-label[position="stacked"] { 
+  font-size: 0.9rem;
+  color: var(--ion-color-medium-shade);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+ion-input, ion-textarea, ion-datetime, ion-select {
+  font-size: 1rem; 
+  --padding-top: 10px; 
+  --padding-bottom: 10px; 
+  color: var(--ion-color-dark-shade);
+}
+
+
+ion-item.item-has-textarea {
+  --inner-padding-bottom: 8px; 
+  --padding-bottom: 8px; 
+  align-items: flex-start; 
+
+  ion-textarea {
+    --padding-top: 16px; 
+    --padding-bottom: 8px;
+    margin-top: 4px; 
+  }
+}
+
+
+.date-time-row {
+  display: flex;
+  align-items: center; 
+  margin-top: 8px;
+}
+
+.date-time-col ion-item {
+  display: flex;
+  flex-direction: column; 
+  align-items: stretch; 
+}
+
+.centered-datetime {
+  width: 100%; 
+  --placeholder-text-align: center; 
+  --padding-start: 12px;
+}
+
+.centered-datetime::part(text) {
+  text-align: center;
+}
+
+
+ion-button.submit-button {
+  margin-top: 24px !important;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 12px rgba(var(--ion-color-primary-rgb), 0.4);
+  height: 48px;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+ion-segment {
+  margin: 8px 0 16px 0;
+  --background: var(--ion-color-light);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+ion-segment-button {
+  --indicator-color: var(--ion-color-primary);
+  --color-checked: white;
+  --background-checked: var(--ion-color-primary);
+  --border-radius: 6px !important;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  transition: background-color 0.3s, color 0.3s;
+  min-height: 40px;
+}
+
+ion-segment-button ion-icon {
+  margin-right: 6px;
+}
+
+.additional-info {
+  margin-top: 30px;
+  color: var(--ion-color-medium);
+  font-size: 0.9rem;
+  padding: 16px 0;
+  
+  a {
+    color: var(--ion-color-primary);
+    text-decoration: none;
+    font-weight: 500;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.form-section-title {
+  font-size: 1.1rem; 
+  margin: 20px 0 16px 0; 
+  color: var(--ion-color-dark-shade); 
+  font-weight: 600; 
+  font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  padding-bottom: 8px; 
+  border-bottom: 1px solid var(--ion-color-medium-tint); 
+}
+
+
+.reservation-card .room-selection-grid {
+  --ion-grid-padding: 0; 
+  margin-top: 16px; 
+  margin-bottom: 28px; 
+}
+
+.reservation-card .room-selection-grid ion-row {
+  justify-content: center;
+  margin: 0 -8px; 
+}
+
+.reservation-card .room-selection-grid ion-col {
+  padding: 8px; 
+}
+
+.room-type-card {
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s ease-in-out;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  outline: none; 
+
+  .image-container {
+    position: relative;
+    width: 100%;
+    padding-top: 66.66%;
+    overflow: hidden;
+
+    .room-type-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .price-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background-color: rgba(var(--ion-color-primary-rgb), 0.9);
+      color: var(--ion-color-primary-contrast);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+  }
+
+  ion-card-header {
+    padding: 12px;
+    background: var(--ion-color-light-tint);
+  }
+
+  ion-card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ion-color-dark-shade);
+  }
+
+  ion-card-subtitle {
+    font-size: 0.8rem;
+    color: var(--ion-color-medium-shade);
+  }
+
+  &:hover {
+    border-color: var(--ion-color-primary);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    .room-type-image {
+      transform: scale(1.05);
+    }
+  }
+
+  &.selected-card {
+    border-color: var(--ion-color-primary);
+    box-shadow: 0 6px 16px rgba(var(--ion-color-primary-rgb), 0.3);
+    background-color: var(--ion-color-primary);
+
+    ion-card-header {
+      background: transparent;
+    }
+    ion-card-title {
+      color: var(--ion-color-primary-contrast);
+    }
+    ion-card-subtitle {
+      color: var(--ion-color-primary-contrast);
+      opacity: 0.8;
+    }
+    .price-tag {
+      background-color: rgba(var(--ion-color-light-rgb), 0.9);
+      color: var(--ion-color-primary);
+    }
+  }
+}
+
+
+.payment-method-header {
+  margin-bottom: 8px;
+  ion-label {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ion-color-dark-shade);
+  }
+}
+
+.payment-options-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--ion-color-light-tint);
+  border-radius: 12px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--ion-color-medium-tint);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  background-color: white;
+  height: 60px;
+
+  .payment-logo {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+    object-fit: contain;
+    border-radius: 4px; 
+  }
+
+  .payment-icon {
+    font-size: 24px;
+    margin-right: 10px;
+    color: var(--ion-color-medium-shade);
+
+    &[name="logo-paypal"] {
+      color: #003087; // PayPal's brand blue color
+      font-size: 28px; // Slightly larger for better visibility
+    }
+  }
+
+  ion-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ion-color-dark-shade); 
+  }
+
+  &:hover {
+    border-color: var(--ion-color-primary-shade);
+    background-color: var(--ion-color-light-tint);
+  }
+
+  &.selected {
+    border-color: var(--ion-color-primary);
+    background-color: var(--ion-color-primary);
+    box-shadow: 0 2px 8px rgba(var(--ion-color-primary-rgb), 0.3);
+
+    .payment-icon,
+    ion-label {
+      color: var(--ion-color-primary-contrast);
+    }
+  }
+}
+
+.success-message,
+.error-message {
+  border-radius: 20px;
+  margin: 0 auto 32px auto;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  max-width: 600px;
+  background-color: white;
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.success-message {
+  border: none;
+
+  .success-header {
+    background-color: var(--ion-color-success);
+    padding: 24px 0 32px;
+    position: relative;
+    overflow: hidden;
+    
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+    
+    &::before {
+      width: 120px;
+      height: 120px;
+      left: -40px;
+      top: -40px;
+    }
+    
+    &::after {
+      width: 80px;
+      height: 80px;
+      right: -20px;
+      bottom: -20px;
+    }
+    
+    ion-icon {
+      font-size: 64px;
+      color: white;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      padding: 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      animation: pulseIcon 1.5s ease-in-out infinite;
+    }
+
+    h2 {
+      color: white;
+      font-weight: 700;
+      margin-top: 16px;
+      margin-bottom: 0;
+      font-size: 1.6rem;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .success-body {
+    padding: 24px;
+  
+    p {
+      color: var(--ion-color-medium-shade);
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .confirmation-id-container {
+      margin: 20px auto;
+      max-width: 90%;
+      padding: 5px;
+      border: 2px dashed var(--ion-color-success-tint);
+      border-radius: 12px;
+      position: relative;
+      background-color: rgba(var(--ion-color-success-rgb), 0.05);
+      
+      .confirmation-id {
+        font-family: 'Courier New', monospace;
+        font-weight: 600;
+        color: var(--ion-color-dark);
+        font-size: 1.3rem;
+        padding: 12px;
+        letter-spacing: 1px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+      
+      .id-label {
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: white;
+        padding: 0 10px;
+        font-size: 0.8rem;
+        color: var(--ion-color-success);
+        font-weight: 600;
+      }
+    }
+  }
+
+  small {
+    display: block;
+    color: var(--ion-color-medium);
+    margin-top: 8px;
+    font-size: 0.85rem;
+  }
+
+  .success-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 0 12px 12px;
+    
+    ion-button {
+      height: 48px;
+      font-weight: 600;
+      --border-radius: 10px;
+      
+      &.primary-action {
+        --background: var(--ion-color-success);
+        --background-hover: var(--ion-color-success-shade);
+      }
+      
+      &.secondary-action {
+        --border-color: var(--ion-color-medium);
+        --color: var(--ion-color-medium-shade);
+      }
+    }
+  }
+}
+
+@keyframes pulseIcon {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.pending-payment {
+  .pending-header {
+    background-color: var(--ion-color-warning);
+    
+    ion-icon {
+      animation: pendingPulse 2s infinite ease-in-out;
+    }
+  }
+  
+  .pending-id {
+    border: 2px dashed var(--ion-color-warning);
+    background-color: rgba(var(--ion-color-warning-rgb), 0.05);
+    
+    .id-label {
+      color: var(--ion-color-warning);
+    }
+  }
+  
+  .success-body {
+    p strong {
+      display: inline-block;
+      background-color: rgba(var(--ion-color-warning-rgb), 0.2);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 8px 0;
+      color: var(--ion-color-warning-shade);
+      font-weight: 600;
+    }
+  }
+  
+  .success-actions {
+    .primary-action {
+      --background: var(--ion-color-warning);
+      --background-hover: var(--ion-color-warning-shade);
+    }
+  }
+}
+
+@keyframes pendingPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.error-message {
+  border: none;
+
+  .error-header {
+    background-color: var(--ion-color-danger);
+    padding: 24px 0 32px;
+    position: relative;
+    overflow: hidden;
+    
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+    
+    &::before {
+      width: 120px;
+      height: 120px;
+      left: -40px;
+      top: -40px;
+    }
+    
+    &::after {
+      width: 80px;
+      height: 80px;
+      right: -20px;
+      bottom: -20px;
+    }
+    
+    ion-icon {
+      font-size: 64px;
+      color: white;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      padding: 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: white;
+      font-weight: 700;
+      margin-top: 16px;
+      margin-bottom: 0;
+      font-size: 1.6rem;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .error-body {
+    padding: 24px;
+  
+    p {
+      color: var(--ion-color-medium-shade);
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .error-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+      padding: 0 12px 12px;
+      
+      ion-button {
+        height: 48px;
+        font-weight: 600;
+        --border-radius: 10px;
+        
+        &.primary-action {
+          --background: var(--ion-color-medium);
+          --background-hover: var(--ion-color-medium-shade);
+        }
+      }
+    }
+  }
+}
+
+.booking-summary-card {
+  margin-top: 24px; 
+}
+
+.booking-summary-row {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ion-color-medium-tint);
+}
+
+.summary-details {
+  background-color: var(--ion-color-light-tint);
+  border-radius: 8px;
+  padding: 8px 0; 
+}
+
+.summary-item {
+  --background: transparent; 
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  --min-height: 40px;
+  font-size: 0.95rem;
+
+  ion-label {
+    color: var(--ion-color-medium-shade);
+    font-weight: 500;
+  }
+  ion-text {
+    color: var(--ion-color-dark-shade);
+    font-weight: 500;
+  }
+}
+
+.total-summary-item {
+  margin-top: 8px;
+  padding-top: 8px;
+  --min-height: 48px;
+  
+  ion-label.total-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ion-color-primary);
+  }
+  .total-amount-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ion-color-primary);
+  }
+}
+
+.pricing-note-container {
+  padding: 0 16px 8px 16px; 
+}
+
+.pricing-note {
+  font-size: 0.8rem;
+  color: var(--ion-color-medium-shade);
+  margin-top: 8px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.date-selection {
+  .date-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    
+    .date-select-btn {
+      flex: 1;
+      max-width: 200px;
+      
+      &.selected {
+        --background: var(--ion-color-primary);
+        --color: white;
+      }
+    }
+    
+    .date-arrow {
+      font-size: 1.5rem;
+      color: var(--ion-color-medium);
+    }
+  }
+  
+  .calendar-container {
+    margin-top: 1rem;
+    --background: transparent;
+    width: 100%;
+    
+    .single-calendar {
+      margin: 0 auto;
+      width: 100%;
+      max-width: 100%;
+      min-height: 360px;
+    }
+  }
+}
+
+.bank-transfer-details {
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(var(--ion-color-primary-rgb), 0.1);
+  border-radius: 12px;
+
+  h3 {
+    color: var(--ion-color-primary);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+  }
+
+  .bank-info {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+
+    p {
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      
+      strong {
+        color: var(--ion-color-dark);
+      }
+    }
+  }
+
+  .important-note {
+    margin-top: 15px;
+    color: var(--ion-color-warning-shade);
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+}
+
+@media (min-width: 768px) {
+  .resort-header ion-toolbar {
+    --padding-start: 24px;
+    --padding-end: 24px;
+  }
+  
+  .logo-container {
+    .resort-logo {
+      width: 42px;
+      height: 42px;
+    }
+    
+    .resort-name {
+      font-size: 1.3rem;
+    }
+  }
+  
+  .header-actions ion-button {
+    margin: 0 4px;
+    
+    ion-icon {
+      font-size: 24px;
+    }
+  }
+  
+  .date-selection {
+    .calendar-container {
+      .single-calendar {
+        min-height: 400px;
+      }
+    }
+  }
+}
+
+
+@media (max-width: 767px) { 
+  .reservation-container {
+    padding: 16px;
+    h1 {
+      font-size: 1.8rem;
+    }
+  }
+
+  .reservation-card {
+    margin-left: 0;
+    margin-right: 0;
+    ion-card-header {
+      padding: 16px 18px 10px 18px;
+      ion-card-title {
+        font-size: 1.2rem;
+      }
+    }
+    ion-card-content {
+      padding: 20px 18px 18px 18px;
+    }
+  }
+
+  form {
+    gap: 16px;
+  }
+
+  ion-item {
+    --padding-start: 10px;
+    --inner-padding-end: 10px;
+  }
+
+  .date-time-row {
+    flex-direction: column; 
+  }
+
+  .date-time-col {
+    width: 100%; 
+  }
+}
+
+@media (min-width: 768px) {
+  .reservation-container {
+    padding: 30px 20px;
+    
+    h1 {
+      font-size: 2.5rem;
+    }
+  }
+  
+  .coming-soon {
+    padding: 60px 40px;
+    
+    .calendar-icon {
+      font-size: 80px;
+    }
+    
+    h2 {
+      font-size: 1.8rem;
+    }
+  }
+}
+
+.room-image-preview {
+  display: none;
+}
+
+
+@media (max-width: 768px) {
+  .payment-options-container {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 12px;
+  }
+  .payment-option {
+    padding: 12px;
+    height: 56px;
+    
+    .payment-logo {
+      height: 32px;
+    }
+    .payment-icon {
+      font-size: 1.6rem;
+    }
+    ion-label {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .payment-options-container {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 10px;
+  }
+  .payment-option {
+    height: 52px;
+    padding: 10px 14px;
+    justify-content: flex-start;
+
+    .payment-logo, .payment-icon {
+      margin-right: 12px;
+    }
+    .payment-logo {
+      height: 28px;
+    }
+    .payment-icon {
+      font-size: 1.5rem;
+    }
+    ion-label {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+  }
+}

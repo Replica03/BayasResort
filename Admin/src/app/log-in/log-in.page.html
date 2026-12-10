@@ -1,0 +1,71 @@
+<ion-content class="ion-padding">
+  <div class="login-bg"></div>
+  <div class="login-container">
+    <div class="logo-section">
+      <img src="assets/images/pfp.png" alt="Bayas Resort Logo" class="logo">
+      <h1>Admin Portal</h1>
+      <p>Bayas Resort Reservation System</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()" class="login-form">
+      <ion-card>
+        <ion-card-content>
+          <ion-item>
+            <ion-label position="floating">Email</ion-label>
+            <ion-input 
+              type="email" 
+              formControlName="email"
+              required
+              autocomplete="email">
+            </ion-input>
+            <ion-note slot="error" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['required']">
+              Email is required
+            </ion-note>
+            <ion-note slot="error" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['email']">
+              Please enter a valid email
+            </ion-note>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Password</ion-label>
+            <ion-input 
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              required
+              autocomplete="current-password">
+            </ion-input>
+            <ion-button 
+              fill="clear" 
+              slot="end" 
+              (click)="togglePassword()"
+              class="password-toggle">
+              <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+            </ion-button>
+            <ion-note slot="error" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['required']">
+              Password is required
+            </ion-note>
+          </ion-item>
+
+          <div class="ion-text-center">
+            <ion-button 
+              expand="block" 
+              type="submit" 
+              class="login-button"
+              [disabled]="loginForm.invalid">
+              <ion-spinner name="circles" *ngIf="loginForm.disabled"></ion-spinner>
+              <span *ngIf="!loginForm.disabled">Login</span>
+            </ion-button>
+
+            <ion-button 
+              fill="clear" 
+              size="small"
+              (click)="forgotPassword()"
+              class="forgot-password">
+              Forgot Password?
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </form>
+  </div>
+</ion-content>

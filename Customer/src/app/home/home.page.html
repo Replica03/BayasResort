@@ -1,0 +1,120 @@
+<ion-content>
+  <div class="auth-container">
+    <div class="resort-image-container">
+      <img src="assets/images/resort.JPG" alt="Resort View" class="resort-image" />
+      
+      <div class="overlay-content">
+        <div class="logo-container">
+          <div class="logo">
+            <img src="assets/images/pfp.png" alt="Resort Logo" />
+          </div>
+          <div class="resort-name">BAYAS RESORT</div>
+          <div class="welcome-text">Your Tropical Paradise</div>
+        </div>
+        
+        <div class="auth-form-container">
+          <!-- Login Form -->
+          <div class="auth-form login-form active" [ngClass]="{'active': !isSignup}">
+            <h2>Welcome</h2>
+            <p>Sign in or continue as guest</p>
+            
+            <div class="form-group">
+              <ion-item lines="none" class="input-item">
+                <ion-icon name="mail-outline" slot="start"></ion-icon>
+                <ion-input type="email" placeholder="Email address" [(ngModel)]="loginEmail"></ion-input>
+              </ion-item>
+            </div>
+            
+            <div class="form-group">
+              <ion-item lines="none" class="input-item">
+                <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+                <ion-input type="password" placeholder="Password" [(ngModel)]="loginPassword"></ion-input>
+              </ion-item>
+            </div>
+            
+            <div class="forgot-password">
+              <a (click)="openForgotPassword()">Forgot Password?</a>
+            </div>
+            
+            <ion-button expand="block" class="login-button" (click)="login()">
+              Sign In
+            </ion-button>
+            
+            <div *ngIf="verificationMessage" class="verification-message">{{ verificationMessage }}</div>
+            
+            <div class="separator">
+              <span>or</span>
+            </div>
+            
+            <div class="guest-access">
+              <ion-button expand="block" fill="outline" class="guest-button" (click)="continueAsGuest()">
+                <ion-icon name="person-outline" slot="start"></ion-icon>
+                Continue as Guest
+              </ion-button>
+            </div>
+            
+            <div class="switch-form">
+              <p>Don't have an account? <a (click)="toggleForm()">Sign Up</a></p>
+            </div>
+          </div>
+          
+          <div class="auth-form signup-form" [ngClass]="{'active': isSignup}">
+            <h2>Get Started</h2>
+            <p>Create an account or continue as guest</p>
+            
+            <div class="form-group">
+              <ion-item lines="none" class="input-item">
+                <ion-icon name="person-outline" slot="start"></ion-icon>
+                <ion-input type="text" placeholder="Full name" [(ngModel)]="signupName"></ion-input>
+              </ion-item>
+            </div>
+            
+            <div class="form-group">
+              <ion-item lines="none" class="input-item">
+                <ion-icon name="mail-outline" slot="start"></ion-icon>
+                <ion-input type="email" placeholder="Email address" [(ngModel)]="signupEmail"></ion-input>
+              </ion-item>
+            </div>
+            
+            <div class="form-group">
+              <ion-item lines="none" class="input-item">
+                <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+                <ion-input type="password" placeholder="Password" [(ngModel)]="signupPassword"></ion-input>
+              </ion-item>
+            </div>
+            
+            <ion-button expand="block" class="signup-button" (click)="signup()">
+              <ion-icon name="person-add-outline" slot="start"></ion-icon>
+              Create Account
+            </ion-button>
+            <div *ngIf="verificationMessage" class="verification-message">{{ verificationMessage }}</div>
+            <div *ngIf="showVerificationInput">
+              <ion-text color="primary">
+                <p>
+                  Please check your email and click the verification link to activate your account.<br>
+                  After verifying, click the button below:
+                </p>
+              </ion-text>
+              <ion-button expand="block" (click)="verifyEmail()">I've Verified My Email</ion-button>
+            </div>
+            
+            <div class="separator">
+              <span>or</span>
+            </div>
+            
+            <div class="guest-access">
+              <ion-button expand="block" fill="outline" class="guest-button" (click)="continueAsGuest()">
+                <ion-icon name="person-outline" slot="start"></ion-icon>
+                Continue as Guest
+              </ion-button>
+            </div>
+            
+            <div class="switch-form">
+              <p>Already have an account? <a (click)="toggleForm()">Sign In</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

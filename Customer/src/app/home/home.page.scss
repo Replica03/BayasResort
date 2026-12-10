@@ -1,0 +1,432 @@
+ion-content {
+  --background: transparent;
+}
+
+.auth-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.resort-image-container {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.resort-image {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.overlay-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  background: linear-gradient(150deg, rgba(0, 0, 0, 0.6), rgba(30, 30, 90, 0.75));
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 5vh;
+}
+
+.resort-name {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 2px;
+  margin-top: 1rem;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.welcome-text {
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* Auth Form Styling */
+.auth-form-container {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  margin-bottom: 5vh;
+  margin-top: auto; /* Push to bottom */
+}
+
+.auth-form {
+  background-color: rgba(255, 255, 255, 0.98);
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  padding: 28px 24px;
+  transition: all 0.3s ease;
+  position: relative;
+  width: 100%;
+  display: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.auth-form.active {
+  opacity: 1;
+  visibility: visible;
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-form h2 {
+  color: #333;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.auth-form p {
+  color: #777;
+  font-size: 0.95rem;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.input-item {
+  --padding-start: 16px;
+  --inner-padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+.input-item ion-icon {
+  margin-right: 12px;
+}
+
+ion-item {
+  --background: rgba(240, 240, 245, 0.7);
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --inner-padding-end: 0;
+  --highlight-color-focused: var(--ion-color-primary);
+  --highlight-height: 0;
+  margin-bottom: 8px;
+  box-shadow: none;
+  overflow: hidden;
+  height: 52px;
+  display: flex;
+  align-items: center;
+}
+
+ion-item.item-has-focus {
+  --background: rgba(240, 240, 245, 1);
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.3);
+}
+
+ion-label {
+  --color: #777;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+ion-icon {
+  color: #666;
+  font-size: 1.2rem;
+  margin-right: 8px;
+  min-width: 20px;
+}
+
+ion-input {
+  --padding-start: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --color: #333;
+  --placeholder-color: #888;
+  --placeholder-opacity: 1;
+  --placeholder-font-weight: 500;
+  --background: transparent;
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.forgot-password {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.forgot-password a {
+  color: #777;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.login-button, .signup-button {
+  --background: var(--ion-color-primary);
+  --border-radius: 12px;
+  --box-shadow: none;
+  margin-top: 10px;
+  height: 48px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.3px;
+}
+
+.guest-access {
+  margin-top: 5px;
+}
+
+.guest-button {
+  --color: #555;
+  --background: transparent;
+  --border-color: #ddd;
+  --border-width: 1px;
+  --border-radius: 12px;
+  --box-shadow: none;
+  font-size: 0.95rem;
+  text-transform: none;
+  font-weight: 500;
+  height: 48px;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.guest-button:hover {
+  --background: rgba(245, 245, 250, 0.8);
+  --color: var(--ion-color-primary);
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 20px 0 15px;
+}
+
+.separator::before,
+.separator::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.separator span {
+  padding: 0 12px;
+  color: #999;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.switch-form {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.switch-form p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.switch-form a {
+  color: var(--ion-color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Animation for the logo */
+.logo {
+  animation: pulse 3s infinite alternate;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+  100% {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(30, 30, 90, 0.3);
+  }
+}
+
+/* Responsive styles */
+@media (min-height: 700px) {
+  .logo-container {
+    padding-top: 10vh;
+  }
+  
+  .auth-form-container {
+    margin-bottom: 10vh;
+  }
+}
+
+@media (min-width: 768px) {
+  .logo {
+    width: 90px;
+    height: 90px;
+  }
+  
+  .welcome-text {
+    font-size: 1.2rem;
+  }
+  
+  .resort-name {
+    font-size: 1.8rem;
+  }
+  
+  .auth-form {
+    padding: 32px;
+  }
+  
+  .auth-form h2 {
+    font-size: 1.7rem;
+  }
+  
+  .auth-form p {
+    font-size: 1rem;
+  }
+  
+  ion-item {
+    --padding-start: 16px;
+    --padding-end: 16px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 800px) {
+  .logo-container {
+    padding-top: 15vh;
+  }
+  
+  .auth-form-container {
+    margin-bottom: 15vh;
+  }
+  
+  .logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 20px;
+  }
+  
+  .welcome-text {
+    font-size: 1.3rem;
+  }
+  
+  .resort-name {
+    font-size: 2rem;
+    margin-top: 1.2rem;
+  }
+  
+  .auth-form {
+    padding: 36px;
+    max-width: 480px;
+  }
+}
+
+/* Modern Header Styles */
+.resort-header {
+  ion-toolbar {
+    --background: transparent;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+  }
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.header-logo-container {
+  display: flex;
+  align-items: center;
+  
+  .resort-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 10px;
+    background-color: var(--ion-color-light);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  
+  .resort-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ion-color-primary);
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  
+  ion-button {
+    margin: 0 2px;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    
+    ion-icon {
+      font-size: 22px;
+      color: var(--ion-color-dark);
+    }
+  }
+}
